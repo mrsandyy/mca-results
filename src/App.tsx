@@ -66,7 +66,7 @@ export function App() {
   const handleSelectTab = useCallback((tab: ActiveTab) => {
     setActiveTab(tab);
     window.location.hash = tab;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0 });
   }, []);
 
   const handleSelectStudent = useCallback((student: EnrichedStudent) => {
@@ -91,7 +91,7 @@ export function App() {
     setCompareRolls(rolls.slice(0, 4));
     setActiveTab('compare');
     window.location.hash = `compare/${rolls.slice(0, 4).join(',')}`;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0 });
   }, []);
 
   const handleRandomBattle = useCallback(() => {
@@ -106,7 +106,7 @@ export function App() {
     setLabRoll(rollNo);
     setActiveTab('lab');
     window.location.hash = 'lab';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0 });
   }, []);
 
   return (

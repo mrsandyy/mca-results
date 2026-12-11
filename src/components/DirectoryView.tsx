@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowDownUp,
   Check,
@@ -40,6 +40,32 @@ export function DirectoryView({
   const [sortBy, setSortBy] = useState<SortField>('spiRank');
   const [sortAsc, setSortAsc] = useState(true);
   const [viewMode, setViewMode] = useState<'table' | 'cards'>('table');
+  const toolbarRef = useRef<HTMLDivElement>(null);
+  const tableRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const toolbar = toolbarRef.current;
+    const table = tableRef.current;
+    if (!toolbar || !table) return;
+
+    const keepHeadingsVisible = () => {
+      const title = toolbar.getBoundingClientRect();
+      const offset = Math.max(0, title.bottom - table.getBoundingClientRect().top - table.clientTop);
+      table.style.setProperty('--discovery-toolbar-space', `${Math.ceil(title.height)}px`);
+      table.style.setProperty('--discovery-column-offset', `${Math.ceil(offset)}px`);
+    };
+
+    // The table can scroll on its own or move under the sticky toolbar as the page scrolls.
+    const observer = new ResizeObserver(keepHeadingsVisible);
+    observer.observe(toolbar);
+    window.addEventListener('scroll', keepHeadingsVisible, { passive: true });
+    keepHeadingsVisible();
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', keepHeadingsVisible);
+    };
+  }, [viewMode]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -103,7 +129,7 @@ export function DirectoryView({
 
   return (
     <div className="mx-auto max-w-7xl space-y-6 px-4 py-10 sm:px-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+      <div ref={toolbarRef} className="discovery-toolbar flex flex-wrap items-end justify-between gap-x-4 gap-y-3 py-2">
         <div>
           <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#737373]">
             DIRECTORY & LEADERBOARD · {batch.students.length} RECORDS
@@ -112,7 +138,7 @@ export function DirectoryView({
             Everyone’s Result
           </h1>
           <p className="mt-2 text-sm text-[#A3A3A3]">
-            Select a student’s name to view their full result.
+            Open a result to see grades and download Wrapped.
           </p>
         </div>
 
@@ -130,6 +156,7 @@ export function DirectoryView({
             <button
               type="button"
               onClick={() => setViewMode('table')}
+              aria-pressed={viewMode === 'table'}
               className={`rounded-md p-1.5 ${
                 viewMode === 'table' ? 'bg-[#222222] text-white' : 'text-[#737373] hover:text-white'
               }`}
@@ -140,6 +167,7 @@ export function DirectoryView({
             <button
               type="button"
               onClick={() => setViewMode('cards')}
+              aria-pressed={viewMode === 'cards'}
               className={`rounded-md p-1.5 ${
                 viewMode === 'cards' ? 'bg-[#222222] text-white' : 'text-[#737373] hover:text-white'
               }`}
@@ -252,30 +280,37 @@ export function DirectoryView({
 
       {/* Table or Cards */}
       {viewMode === 'table' ? (
-        <div className="overflow-x-auto border border-[#262626] bg-[#0E0E0E]">
-          <table className="w-full border-collapse text-left">
+        <div
+          ref={tableRef}
+          className="discovery-table border border-[#262626] bg-[#0E0E0E]"
+          role="region"
+          aria-label="Student results table"
+          tabIndex={0}
+        >
+          <table className="w-full border-separate border-spacing-0 text-left">
             <thead>
-              <tr className="border-b border-[#262626] bg-[#121212] font-mono text-[10px] uppercase tracking-[0.1em] text-[#737373]">
-                <th className="px-3 py-3 cursor-pointer hover:text-white" onClick={() => handleSort('spiRank')}>
+              <tr className="font-mono text-[10px] uppercase tracking-[0.1em]">
+                <th scope="col" className="px-3 py-3 cursor-pointer hover:text-white" onClick={() => handleSort('spiRank')}>
                   Rank
                 </th>
-                <th className="px-3 py-3 cursor-pointer hover:text-white" onClick={() => handleSort('rollNo')}>
+                <th scope="col" className="px-3 py-3 cursor-pointer hover:text-white" onClick={() => handleSort('rollNo')}>
                   Roll No
                 </th>
-                <th className="px-3 py-3 cursor-pointer hover:text-white" onClick={() => handleSort('name')}>
+                <th scope="col" className="px-3 py-3 cursor-pointer hover:text-white" onClick={() => handleSort('name')}>
                   Student
                 </th>
-                <th className="px-3 py-3 text-right cursor-pointer hover:text-white" onClick={() => handleSort('spiRank')}>
+                <th scope="col" className="px-3 py-3 text-right cursor-pointer hover:text-white" onClick={() => handleSort('spiRank')}>
                   SPI
                 </th>
-                <th className="px-3 py-3 text-right cursor-pointer hover:text-white" onClick={() => handleSort('cpiRank')}>
+                <th scope="col" className="px-3 py-3 text-right cursor-pointer hover:text-white" onClick={() => handleSort('cpiRank')}>
                   CPI
                 </th>
-                <th className="px-3 py-3 text-right cursor-pointer hover:text-white" onClick={() => handleSort('delta')}>
+                <th scope="col" className="px-3 py-3 text-right cursor-pointer hover:text-white" onClick={() => handleSort('delta')}>
                   Δ
                 </th>
                 {SUBJECT_CODES.map((c) => (
                   <th
+                    scope="col"
                     key={c}
                     onClick={() => handleSort(c)}
                     className="px-2 py-3 text-center cursor-pointer hover:text-white"
@@ -284,10 +319,10 @@ export function DirectoryView({
                     {SHORT_SUBJECT_NAMES[c].split(' ')[0]}
                   </th>
                 ))}
-                <th className="px-3 py-3 text-right">Compare</th>
+                <th scope="col" className="px-3 py-3 text-right">Compare</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#1D1D1D] text-xs">
+            <tbody className="text-xs [&_tr+tr>td]:border-t [&_tr+tr>td]:border-[#1D1D1D]">
               {filtered.map((s) => {
                 const inCompare = compareRolls.includes(s.rollNo);
                 return (
@@ -301,19 +336,11 @@ export function DirectoryView({
                     </td>
                     <td className="px-3 py-2.5 font-mono-num text-[#A3A3A3]">{s.rollNo}</td>
                     <td className="px-3 py-2.5">
-                      <button
-                        type="button"
-                        aria-label={`View result for ${s.name}`}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onSelectStudent(s);
-                        }}
-                        className="text-left font-medium text-[#F5F5F5] underline decoration-[#737373] underline-offset-2 hover:decoration-indigo-300"
-                      >
-                        {s.name}{' '}
-                        <span aria-hidden="true" className="text-indigo-300">↗</span>
-                      </button>
+                      <div className="font-medium text-[#F5F5F5]">{s.name}</div>
                       <div className="font-mono text-[10px] text-[#666666]">{s.archetype.title}</div>
+                      <div className="mt-1">
+                        <ViewResultButton student={s} onSelectStudent={onSelectStudent} />
+                      </div>
                     </td>
                     <td className="px-3 py-2.5 text-right font-mono-num font-bold">
                       {s.spi !== null ? (
@@ -397,22 +424,14 @@ export function DirectoryView({
                       {s.result}
                     </span>
                   </div>
-                  <h3 className="mt-2 text-base font-bold text-[#F5F5F5]">
-                    <button
-                      type="button"
-                      aria-label={`View result for ${s.name}`}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onSelectStudent(s);
-                      }}
-                      className="flex max-w-full items-center gap-1.5 text-left underline decoration-[#737373] underline-offset-2 hover:decoration-indigo-300"
-                    >
-                      <span className="truncate">{s.name}</span>
-                      <span aria-hidden="true" className="shrink-0 text-indigo-300">↗</span>
-                    </button>
-                  </h3>
-                  <div className="mt-0.5 font-mono text-[11px] text-indigo-300/80">
-                    {s.archetype.title}
+                  <div className="mt-2 flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <h3 className="text-base font-bold text-[#F5F5F5]">{s.name}</h3>
+                      <div className="mt-0.5 font-mono text-[11px] text-indigo-300/80">
+                        {s.archetype.title}
+                      </div>
+                    </div>
+                    <ViewResultButton student={s} onSelectStudent={onSelectStudent} />
                   </div>
 
                   <div className="mt-4 flex flex-wrap gap-1.5">
@@ -461,5 +480,27 @@ export function DirectoryView({
         </div>
       )}
     </div>
+  );
+}
+
+function ViewResultButton({
+  student,
+  onSelectStudent,
+}: {
+  student: EnrichedStudent;
+  onSelectStudent: DirectoryViewProps['onSelectStudent'];
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={`View result for ${student.name}`}
+      onClick={(event) => {
+        event.stopPropagation();
+        onSelectStudent(student);
+      }}
+      className="discovery-result inline-flex min-h-8 shrink-0 items-center gap-1 rounded border px-2 font-mono text-xs whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-300"
+    >
+      View result <span aria-hidden="true">↗</span>
+    </button>
   );
 }

@@ -1,0 +1,65 @@
+:root {
+  --nav-row-height: 3rem;
+  --site-header-height: calc(2 * var(--nav-row-height));
+  --discovery-toolbar-space: 10rem;
+  --discovery-column-offset: 0px;
+  --discovery-table-min-height: 15rem;
+  --discovery-table-header-space: 2.75rem;
+
+  --site-background: #0a0a0a;
+  --site-rule: #262626;
+  --table-heading: #121212;
+  --table-heading-text: #a3a3a3;
+  --result-border: #484571;
+  --result-background: #1c1a32;
+  --result-background-hover: #282449;
+  --result-text: #c7d2fe;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --site-header-height: 3.25rem;
+    --discovery-toolbar-space: 7rem;
+  }
+}
+
+.discovery-toolbar {
+  position: sticky;
+  z-index: 35;
+  top: var(--site-header-height);
+  background: var(--site-background);
+  border-bottom: 1px solid var(--site-rule);
+}
+
+.discovery-table {
+  max-block-size: max(
+    var(--discovery-table-min-height),
+    calc(100dvh - var(--site-header-height) - var(--discovery-toolbar-space))
+  );
+  overflow: auto;
+  scroll-margin-block-start: calc(var(--site-header-height) + var(--discovery-toolbar-space));
+  scroll-padding-block-start: calc(var(--discovery-table-header-space) + var(--discovery-column-offset));
+}
+
+.discovery-table thead {
+  position: sticky;
+  z-index: 10;
+  top: var(--discovery-column-offset);
+  background: var(--table-heading);
+  color: var(--table-heading-text);
+  box-shadow: inset 0 -1px var(--site-rule);
+}
+
+.discovery-result {
+  background: var(--result-background);
+  border-color: var(--result-border);
+  color: var(--result-text);
+}
+
+.discovery-result:hover {
+  background: var(--result-background-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
