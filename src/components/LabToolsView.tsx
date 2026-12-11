@@ -10,6 +10,8 @@ import {
   SUBJECT_CODES,
 } from '../utils/analytics';
 
+export const DEFAULT_SIMULATOR_ROLL = '25223082';
+
 interface LabToolsViewProps {
   batch: BatchAnalytics;
   initialStudentRoll?: string;
@@ -22,7 +24,7 @@ export function LabToolsView({
   onSelectStudent,
 }: LabToolsViewProps) {
   const [selectedRoll, setSelectedRoll] = useState<string>(
-    initialStudentRoll || '25223100'
+    initialStudentRoll || DEFAULT_SIMULATOR_ROLL
   );
   const [simOverrides, setSimOverrides] = useState<Record<string, GradeLetter>>({});
 

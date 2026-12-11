@@ -10,10 +10,6 @@
   --site-rule: #262626;
   --table-heading: #121212;
   --table-heading-text: #a3a3a3;
-  --result-border: #484571;
-  --result-background: #1c1a32;
-  --result-background-hover: #282449;
-  --result-text: #c7d2fe;
 }
 
 @media (min-width: 48rem) {
@@ -48,16 +44,6 @@
   background: var(--table-heading);
   color: var(--table-heading-text);
   box-shadow: inset 0 -1px var(--site-rule);
-}
-
-.discovery-result {
-  background: var(--result-background);
-  border-color: var(--result-border);
-  color: var(--result-text);
-}
-
-.discovery-result:hover {
-  background: var(--result-background-hover);
 }
 
 @media (prefers-reduced-motion: reduce) {

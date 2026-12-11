@@ -5,7 +5,7 @@ import { DEVELOPER_INSTAGRAM, DEVELOPER_NAME, DEVELOPER_SITE } from './credits';
 import { CommandPalette } from './components/CommandPalette';
 import { CompareView } from './components/CompareView';
 import { DirectoryView } from './components/DirectoryView';
-import { LabToolsView } from './components/LabToolsView';
+import { DEFAULT_SIMULATOR_ROLL, LabToolsView } from './components/LabToolsView';
 import { Navbar, type ActiveTab } from './components/Navbar';
 import { RecapView } from './components/RecapView';
 import { StudentModal } from './components/StudentModal';
@@ -20,7 +20,7 @@ export function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('recap');
   const [selectedStudent, setSelectedStudent] = useState<EnrichedStudent | null>(null);
   const [compareRolls, setCompareRolls] = useState<string[]>(['25223068', '25223041']);
-  const [labRoll, setLabRoll] = useState<string>('25223100');
+  const [labRoll, setLabRoll] = useState(DEFAULT_SIMULATOR_ROLL);
   const [commandOpen, setCommandOpen] = useState(false);
 
   // Sync URL hash on mount & hashchange for shareable links

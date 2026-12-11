@@ -319,7 +319,7 @@ export function DirectoryView({
                     {SHORT_SUBJECT_NAMES[c].split(' ')[0]}
                   </th>
                 ))}
-                <th scope="col" className="px-3 py-3 text-right">Compare</th>
+                <th scope="col" className="px-3 py-3 text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="text-xs [&_tr+tr>td]:border-t [&_tr+tr>td]:border-[#1D1D1D]">
@@ -338,9 +338,6 @@ export function DirectoryView({
                     <td className="px-3 py-2.5">
                       <div className="font-medium text-[#F5F5F5]">{s.name}</div>
                       <div className="font-mono text-[10px] text-[#666666]">{s.archetype.title}</div>
-                      <div className="mt-1">
-                        <ViewResultButton student={s} onSelectStudent={onSelectStudent} />
-                      </div>
                     </td>
                     <td className="px-3 py-2.5 text-right font-mono-num font-bold">
                       {s.spi !== null ? (
@@ -380,24 +377,13 @@ export function DirectoryView({
                         </td>
                       );
                     })}
-                    <td
-                      className="px-3 py-2.5 text-right"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onToggleCompare(s.rollNo);
-                      }}
-                    >
-                      <button
-                        type="button"
-                        className={`inline-flex items-center gap-1 rounded border px-2 py-1 font-mono text-[10px] transition-colors ${
-                          inCompare
-                            ? 'border-indigo-400/50 bg-indigo-500/20 text-indigo-200'
-                            : 'border-[#2A2A2A] bg-[#141414] text-[#888888] hover:border-[#454545] hover:text-white'
-                        }`}
-                      >
-                        {inCompare ? <Check className="h-3 w-3" /> : <GitCompare className="h-3 w-3" />}
-                        {inCompare ? 'Added' : 'Compare'}
-                      </button>
+                    <td className="px-3 py-2.5 text-right">
+                      <ResultActions
+                        student={s}
+                        inCompare={inCompare}
+                        onSelectStudent={onSelectStudent}
+                        onToggleCompare={onToggleCompare}
+                      />
                     </td>
                   </tr>
                 );
@@ -424,14 +410,9 @@ export function DirectoryView({
                       {s.result}
                     </span>
                   </div>
-                  <div className="mt-2 flex items-start justify-between gap-2">
-                    <div className="min-w-0">
-                      <h3 className="text-base font-bold text-[#F5F5F5]">{s.name}</h3>
-                      <div className="mt-0.5 font-mono text-[11px] text-indigo-300/80">
-                        {s.archetype.title}
-                      </div>
-                    </div>
-                    <ViewResultButton student={s} onSelectStudent={onSelectStudent} />
+                  <h3 className="mt-2 text-base font-bold text-[#F5F5F5]">{s.name}</h3>
+                  <div className="mt-0.5 font-mono text-[11px] text-indigo-300/80">
+                    {s.archetype.title}
                   </div>
 
                   <div className="mt-4 flex flex-wrap gap-1.5">
@@ -449,7 +430,7 @@ export function DirectoryView({
                   </div>
                 </div>
 
-                <div className="mt-5 flex items-center justify-between border-t border-[#1F1F1F] pt-3">
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[#1F1F1F] pt-3">
                   <div className="font-mono-num text-xs">
                     <span className="text-[#737373]">SPI </span>
                     <span className="font-bold text-[#F5F5F5]">
@@ -459,20 +440,12 @@ export function DirectoryView({
                     <span className="text-[#737373]">CPI </span>
                     <span className="text-[#D4D4D4]">{s.cpi !== null ? s.cpi.toFixed(2) : '—'}</span>
                   </div>
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onToggleCompare(s.rollNo);
-                    }}
-                    className={`rounded border px-2 py-1 font-mono text-[10px] ${
-                      inCompare
-                        ? 'border-indigo-400/50 bg-indigo-500/20 text-indigo-200'
-                        : 'border-[#2A2A2A] bg-[#141414] text-[#888888] hover:text-white'
-                    }`}
-                  >
-                    {inCompare ? 'Selected' : '+ Compare'}
-                  </button>
+                  <ResultActions
+                    student={s}
+                    inCompare={inCompare}
+                    onSelectStudent={onSelectStudent}
+                    onToggleCompare={onToggleCompare}
+                  />
                 </div>
               </div>
             );
@@ -483,24 +456,46 @@ export function DirectoryView({
   );
 }
 
-function ViewResultButton({
+function ResultActions({
   student,
+  inCompare,
   onSelectStudent,
-}: {
+  onToggleCompare,
+}: Pick<DirectoryViewProps, 'onSelectStudent' | 'onToggleCompare'> & {
   student: EnrichedStudent;
-  onSelectStudent: DirectoryViewProps['onSelectStudent'];
+  inCompare: boolean;
 }) {
+  const buttonStyles = 'inline-flex items-center gap-1 rounded border px-2 py-1 font-mono text-[10px] transition-colors';
+  const neutralStyles = 'border-[#2A2A2A] bg-[#141414] text-[#888888] hover:border-[#454545] hover:text-white';
+
   return (
-    <button
-      type="button"
-      aria-label={`View result for ${student.name}`}
-      onClick={(event) => {
-        event.stopPropagation();
-        onSelectStudent(student);
-      }}
-      className="discovery-result inline-flex min-h-8 shrink-0 items-center gap-1 rounded border px-2 font-mono text-xs whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-300"
-    >
-      View result <span aria-hidden="true">↗</span>
-    </button>
+    <div className="inline-flex items-center gap-1.5 whitespace-nowrap">
+      <button
+        type="button"
+        aria-label={`View result for ${student.name}`}
+        onClick={(event) => {
+          event.stopPropagation();
+          onSelectStudent(student);
+        }}
+        className={`${buttonStyles} ${neutralStyles}`}
+      >
+        View
+      </button>
+      <button
+        type="button"
+        aria-label={`Compare ${student.name}`}
+        aria-pressed={inCompare}
+        onClick={(event) => {
+          event.stopPropagation();
+          onToggleCompare(student.rollNo);
+        }}
+        className={`${buttonStyles} ${
+          inCompare ? 'border-indigo-400/50 bg-indigo-500/20 text-indigo-200' : neutralStyles
+        }`}
+      >
+        {inCompare ? <Check aria-hidden="true" className="h-3 w-3" /> : <GitCompare aria-hidden="true" className="h-3 w-3" />}
+        {inCompare ? 'Added' : 'Compare'}
+      </button>
+    </div>
   );
 }
