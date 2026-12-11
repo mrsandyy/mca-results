@@ -22,6 +22,8 @@
       "rollNo": "25223001",
       "enrollmentNo": "250028",
       "name": "AANCHAL PATEL",
+      "fatherName": "DARSHAN PATEL",
+      "motherName": "DURGA BAI",
       "result": "PASS",
       "spi": 6.75,
       "cpi": 7.22,
@@ -93,12 +95,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223001_s126_sem3.pdf"
     },
     {
       "rollNo": "25223002",
       "enrollmentNo": "250116",
       "name": "AARADHYA SINGH",
+      "fatherName": "AMAR SINGH",
+      "motherName": "SUNITA SINGH",
       "result": "PASS",
       "spi": 8.66,
       "cpi": 9.3,
@@ -170,12 +177,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223002_s126_sem3.pdf"
     },
     {
       "rollNo": "25223003",
       "enrollmentNo": "250089",
       "name": "ABHAY PANDEY",
+      "fatherName": "JITENDRA PANDEY",
+      "motherName": "RASHMI PANDEY",
       "result": "PASS",
       "spi": 6.83,
       "cpi": 6.94,
@@ -247,12 +259,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223003_s126_sem3.pdf"
     },
     {
       "rollNo": "25223004",
       "enrollmentNo": "250060",
       "name": "ABHISHEK DHAKAD",
+      "fatherName": "HARIKISHOR",
+      "motherName": "REKHA DHAKAD",
       "result": "PASS",
       "spi": 6.33,
       "cpi": 7.19,
@@ -324,12 +341,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223004_s126_sem3.pdf"
     },
     {
       "rollNo": "25223005",
       "enrollmentNo": "250577",
       "name": "ABHISHEK YADAV",
+      "fatherName": "ASHOK KUMAR YADAV",
+      "motherName": "POONAM DEVI",
       "result": "PASS",
       "spi": 8.91,
       "cpi": 8.5,
@@ -401,12 +423,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223005_s126_sem3.pdf"
     },
     {
       "rollNo": "25223006",
       "enrollmentNo": "250105",
       "name": "ADIL ALI",
+      "fatherName": "ISLAM",
+      "motherName": "SHAYRA BEGAM",
       "result": "FAIL",
       "spi": null,
       "cpi": null,
@@ -478,12 +505,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223006_s126_sem3.pdf"
     },
     {
       "rollNo": "25223007",
       "enrollmentNo": "250054",
       "name": "ADITYA PANDIT",
+      "fatherName": "DEEPAK PANDIT",
+      "motherName": "PROMILA PANDIT",
       "result": "PASS",
       "spi": 9.0,
       "cpi": 9.36,
@@ -555,12 +587,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223007_s126_sem3.pdf"
     },
     {
       "rollNo": "25223008",
       "enrollmentNo": "250040",
       "name": "AKSHAT MUJAWDIYA",
+      "fatherName": "RAM NARAYAN MUJAWDIYA",
+      "motherName": "SUDHA MUJAWDIYA",
       "result": "PASS",
       "spi": 6.83,
       "cpi": 7.58,
@@ -632,12 +669,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223008_s126_sem3.pdf"
     },
     {
       "rollNo": "25223009",
       "enrollmentNo": "250022",
       "name": "AMAR DAS",
+      "fatherName": "MOHAN LAL",
+      "motherName": "BIMLA",
       "result": "PASS",
       "spi": 7.91,
       "cpi": 7.86,
@@ -709,12 +751,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223009_s126_sem3.pdf"
     },
     {
       "rollNo": "25223010",
       "enrollmentNo": "250104",
       "name": "AMIT",
+      "fatherName": "SANJAY KUMAR",
+      "motherName": "RAJNI KUMARI",
       "result": "PASS",
       "spi": 7.75,
       "cpi": 7.94,
@@ -786,12 +833,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223010_s126_sem3.pdf"
     },
     {
       "rollNo": "25223011",
       "enrollmentNo": "250064",
       "name": "AMIT SINGH",
+      "fatherName": "SATYENDRA BAHADUR SINGH",
+      "motherName": "SUMAN SINGH",
       "result": "PASS",
       "spi": 7.75,
       "cpi": 8.33,
@@ -863,12 +915,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223011_s126_sem3.pdf"
     },
     {
       "rollNo": "25223012",
       "enrollmentNo": "250059",
       "name": "ANAND PASWAN",
+      "fatherName": "RAM NARESH PASWAN",
+      "motherName": "MEENA PASWAN",
       "result": "PASS",
       "spi": 6.41,
       "cpi": 6.52,
@@ -940,12 +997,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223012_s126_sem3.pdf"
     },
     {
       "rollNo": "25223013",
       "enrollmentNo": "250018",
       "name": "ANANYA JAISWAL",
+      "fatherName": "RAMESH KUMAR JAISWAL",
+      "motherName": "RAMA JAISWAL",
       "result": "PASS",
       "spi": 7.75,
       "cpi": 7.88,
@@ -1017,12 +1079,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223013_s126_sem3.pdf"
     },
     {
       "rollNo": "25223014",
       "enrollmentNo": "250185",
       "name": "ANGAD SINGH",
+      "fatherName": "HARJIT SINGH",
+      "motherName": "HARINDER KAUR",
       "result": "PASS",
       "spi": 7.08,
       "cpi": 7.16,
@@ -1094,12 +1161,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223014_s126_sem3.pdf"
     },
     {
       "rollNo": "25223015",
       "enrollmentNo": "250085",
       "name": "ANJALI BARAI",
+      "fatherName": "RAMJI LAL BARAI",
+      "motherName": "MAMTA BARAI",
       "result": "PASS",
       "spi": 9.41,
       "cpi": 9.52,
@@ -1171,12 +1243,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223015_s126_sem3.pdf"
     },
     {
       "rollNo": "25223016",
       "enrollmentNo": "250091",
       "name": "ANUJ YADAV",
+      "fatherName": "SANJAY YADAV",
+      "motherName": "SUNITA YADAV",
       "result": "PASS",
       "spi": 9.25,
       "cpi": 9.16,
@@ -1248,12 +1325,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223016_s126_sem3.pdf"
     },
     {
       "rollNo": "25223017",
       "enrollmentNo": "250037",
       "name": "ANURAG KUMAR",
+      "fatherName": "AVINASH KUMAR",
+      "motherName": "SANGITA DEVI",
       "result": "PASS",
       "spi": 5.66,
       "cpi": 6.58,
@@ -1325,12 +1407,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223017_s126_sem3.pdf"
     },
     {
       "rollNo": "25223018",
       "enrollmentNo": "250069",
       "name": "ANUSHA TIRKEY",
+      "fatherName": "KISHOR TIRKEY",
+      "motherName": "ALORINA TIRKEY",
       "result": "PASS",
       "spi": 7.91,
       "cpi": 7.69,
@@ -1402,12 +1489,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223018_s126_sem3.pdf"
     },
     {
       "rollNo": "25223019",
       "enrollmentNo": "250029",
       "name": "ARPIT KUMAR",
+      "fatherName": "RAJEEV KUMAR",
+      "motherName": "RASHMI",
       "result": "PASS",
       "spi": 6.33,
       "cpi": 6.83,
@@ -1479,12 +1571,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223019_s126_sem3.pdf"
     },
     {
       "rollNo": "25223020",
       "enrollmentNo": "250049",
       "name": "ARUN RUHELA",
+      "fatherName": "GHISALAL RUHELA",
+      "motherName": "KAMLA BAI RUHELA",
       "result": "PASS",
       "spi": 7.33,
       "cpi": 7.88,
@@ -1556,12 +1653,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223020_s126_sem3.pdf"
     },
     {
       "rollNo": "25223021",
       "enrollmentNo": "250016",
       "name": "ARYAN CHITELY",
+      "fatherName": "PRADEEP CHITELY",
+      "motherName": "RUPALI CHITELY",
       "result": "PASS",
       "spi": 8.08,
       "cpi": 8.02,
@@ -1633,12 +1735,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223021_s126_sem3.pdf"
     },
     {
       "rollNo": "25223022",
       "enrollmentNo": "250066",
       "name": "ARYAN PATHAK",
+      "fatherName": "GANESH PATHAK",
+      "motherName": "REKHA PATHAK",
       "result": "PASS",
       "spi": 7.25,
       "cpi": 7.86,
@@ -1710,12 +1817,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223022_s126_sem3.pdf"
     },
     {
       "rollNo": "25223023",
       "enrollmentNo": "250096",
       "name": "ASHISH KUMAR",
+      "fatherName": "VISHWANATH MEHTA",
+      "motherName": "SUNITA DEVI",
       "result": "PASS",
       "spi": 7.91,
       "cpi": 7.72,
@@ -1787,12 +1899,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223023_s126_sem3.pdf"
     },
     {
       "rollNo": "25223024",
       "enrollmentNo": "250044",
       "name": "ASHUTOSH KUMAR",
+      "fatherName": "DADAN SAHU",
+      "motherName": "RAMAWATI DEVI",
       "result": "FAIL",
       "spi": null,
       "cpi": null,
@@ -1864,12 +1981,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223024_s126_sem3.pdf"
     },
     {
       "rollNo": "25223025",
       "enrollmentNo": "250114",
       "name": "ATUL VERMA",
+      "fatherName": "RAKESH VERMA",
+      "motherName": "SHEETLA VERMA",
       "result": "PASS",
       "spi": 7.66,
       "cpi": 8.19,
@@ -1941,12 +2063,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223025_s126_sem3.pdf"
     },
     {
       "rollNo": "25223026",
       "enrollmentNo": "250093",
       "name": "AVIJ EKKA",
+      "fatherName": "ANTHRES EKKA",
+      "motherName": "JEMMA GRACE EKKA",
       "result": "PASS",
       "spi": 8.5,
       "cpi": 8.25,
@@ -2018,12 +2145,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223026_s126_sem3.pdf"
     },
     {
       "rollNo": "25223027",
       "enrollmentNo": "250017",
       "name": "AYUSH KUMAR",
+      "fatherName": "AMARENDRA KUMAR",
+      "motherName": "KIRAN DEVI",
       "result": "PASS",
       "spi": 7.75,
       "cpi": 8.05,
@@ -2095,12 +2227,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223027_s126_sem3.pdf"
     },
     {
       "rollNo": "25223028",
       "enrollmentNo": "250038",
       "name": "BHAGYESWARI GAVRANI",
+      "fatherName": "JAI KISHAN GAVRANI",
+      "motherName": "PUJA GAVRANI",
       "result": "PASS",
       "spi": 6.66,
       "cpi": 7.16,
@@ -2172,12 +2309,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223028_s126_sem3.pdf"
     },
     {
       "rollNo": "25223029",
       "enrollmentNo": "250118",
       "name": "DEEPAK NAHAK",
+      "fatherName": "PRAKASH NAHAK",
+      "motherName": "SATYA NAHAK",
       "result": "PASS",
       "spi": 6.33,
       "cpi": 6.0,
@@ -2249,12 +2391,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223029_s126_sem3.pdf"
     },
     {
       "rollNo": "25223030",
       "enrollmentNo": "250080",
       "name": "DEVENDRA BHARGAV",
+      "fatherName": "KRIPARAM BHARGAV",
+      "motherName": "DURGA BHARGAV",
       "result": "PASS",
       "spi": 6.58,
       "cpi": 6.58,
@@ -2326,12 +2473,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223030_s126_sem3.pdf"
     },
     {
       "rollNo": "25223031",
       "enrollmentNo": "250058",
       "name": "DHANESH UIKE",
+      "fatherName": "RAMNATH UIKE",
+      "motherName": "RAJNI UIKE",
       "result": "PASS",
       "spi": 6.25,
       "cpi": 6.02,
@@ -2403,12 +2555,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223031_s126_sem3.pdf"
     },
     {
       "rollNo": "25223032",
       "enrollmentNo": "250087",
       "name": "DHRUV BHASIN",
+      "fatherName": "NARESH BHASIN",
+      "motherName": "JYOTI BHASIN",
       "result": "PASS",
       "spi": 8.91,
       "cpi": 8.58,
@@ -2480,12 +2637,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223032_s126_sem3.pdf"
     },
     {
       "rollNo": "25223033",
       "enrollmentNo": "250099",
       "name": "DIPANSHU",
+      "fatherName": "UMMED KUMAR AGGARWAL",
+      "motherName": "POONAM RANI GARG",
       "result": "PASS",
       "spi": 9.41,
       "cpi": 9.47,
@@ -2557,12 +2719,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223033_s126_sem3.pdf"
     },
     {
       "rollNo": "25223034",
       "enrollmentNo": "250024",
       "name": "DIPESH SAMRAWAT",
+      "fatherName": "ATMARAM SAMRAWAT",
+      "motherName": "RUKHMA BAI",
       "result": "PASS",
       "spi": 8.66,
       "cpi": 9.25,
@@ -2634,12 +2801,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223034_s126_sem3.pdf"
     },
     {
       "rollNo": "25223035",
       "enrollmentNo": "250094",
       "name": "DIVYARAJ PATIDAR",
+      "fatherName": "MAHESH PATIDAR",
+      "motherName": "SAVITA PATIDAR",
       "result": "PASS",
       "spi": 9.16,
       "cpi": 9.11,
@@ -2711,12 +2883,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223035_s126_sem3.pdf"
     },
     {
       "rollNo": "25223036",
       "enrollmentNo": "250036",
       "name": "FAIZAN ANSARI",
+      "fatherName": "SIDDIQ HUSSAIN",
+      "motherName": "NANHI BANO",
       "result": "PASS",
       "spi": 7.91,
       "cpi": 7.47,
@@ -2788,12 +2965,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223036_s126_sem3.pdf"
     },
     {
       "rollNo": "25223037",
       "enrollmentNo": "250027",
       "name": "GARIMA KUMARI",
+      "fatherName": "NARVADESHWAR KUMAR",
+      "motherName": "AMARAVATI",
       "result": "PASS",
       "spi": 7.75,
       "cpi": 7.88,
@@ -2865,12 +3047,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223037_s126_sem3.pdf"
     },
     {
       "rollNo": "25223038",
       "enrollmentNo": "250081",
       "name": "GOURAV BARIHA",
+      "fatherName": "GAJENDRA KUMAR BARIHA",
+      "motherName": "LAYBANI BARIHA",
       "result": "PASS",
       "spi": 6.08,
       "cpi": 6.02,
@@ -2942,12 +3129,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223038_s126_sem3.pdf"
     },
     {
       "rollNo": "25223039",
       "enrollmentNo": "250047",
       "name": "GRIS CHANDRA",
+      "fatherName": "SHIVNANDAN KUMAR",
+      "motherName": "CHANDRASHEELA DEVI",
       "result": "PASS",
       "spi": 6.58,
       "cpi": 6.44,
@@ -3019,12 +3211,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223039_s126_sem3.pdf"
     },
     {
       "rollNo": "25223040",
       "enrollmentNo": "250048",
       "name": "HARIOM PATIDAR",
+      "fatherName": "VINOD KUMAR PATIDAR",
+      "motherName": "SANTOSH BAI",
       "result": "PASS",
       "spi": 6.16,
       "cpi": 6.66,
@@ -3096,12 +3293,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223040_s126_sem3.pdf"
     },
     {
       "rollNo": "25223041",
       "enrollmentNo": "250023",
       "name": "HARPREET SINGH",
+      "fatherName": "SATPAL CHAND",
+      "motherName": "MANJEET KAUR",
       "result": "PASS",
       "spi": 9.5,
       "cpi": 9.72,
@@ -3173,12 +3375,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223041_s126_sem3.pdf"
     },
     {
       "rollNo": "25223042",
       "enrollmentNo": "250100",
       "name": "HARSH KHANDELWAL",
+      "fatherName": "HARI SHANKAR KHANDELWAL",
+      "motherName": "ANJU KHANDELWAL",
       "result": "PASS",
       "spi": 8.16,
       "cpi": 9.0,
@@ -3250,12 +3457,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223042_s126_sem3.pdf"
     },
     {
       "rollNo": "25223043",
       "enrollmentNo": "250033",
       "name": "HARSH VARDHAN SRIVASTAVA",
+      "fatherName": "GIRISH CHANDRA SRIVASTAVA",
+      "motherName": "NEELAM SRIVASTAVA",
       "result": "PASS",
       "spi": 9.58,
       "cpi": 9.55,
@@ -3327,12 +3539,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223043_s126_sem3.pdf"
     },
     {
       "rollNo": "25223044",
       "enrollmentNo": "250019",
       "name": "HARSHITA RAI",
+      "fatherName": "BHANU PRATAP RAI",
+      "motherName": "LALTI RAI",
       "result": "PASS",
       "spi": 9.0,
       "cpi": 9.16,
@@ -3404,12 +3621,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223044_s126_sem3.pdf"
     },
     {
       "rollNo": "25223045",
       "enrollmentNo": "250106",
       "name": "HIMANSHU SHAKYA",
+      "fatherName": "TEJ SINGH SHAKYA",
+      "motherName": "USHA SHAKYA",
       "result": "PASS",
       "spi": 8.58,
       "cpi": 8.25,
@@ -3481,12 +3703,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223045_s126_sem3.pdf"
     },
     {
       "rollNo": "25223046",
       "enrollmentNo": "250041",
       "name": "JAI SINGH YADAV",
+      "fatherName": "RAMJEET YADAV",
+      "motherName": "SHILA DEVI",
       "result": "PASS",
       "spi": 7.08,
       "cpi": 7.13,
@@ -3558,12 +3785,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223046_s126_sem3.pdf"
     },
     {
       "rollNo": "25223047",
       "enrollmentNo": "250065",
       "name": "JANVI",
+      "fatherName": "SANT SINGH",
+      "motherName": "BABITA",
       "result": "PASS",
       "spi": 8.66,
       "cpi": 8.52,
@@ -3635,12 +3867,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223047_s126_sem3.pdf"
     },
     {
       "rollNo": "25223048",
       "enrollmentNo": "250113",
       "name": "JAY JAGGA",
+      "fatherName": "DULAMAL JAGGA",
+      "motherName": "DURGA JAGGA",
       "result": "PASS",
       "spi": 5.91,
       "cpi": 6.5,
@@ -3712,12 +3949,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223048_s126_sem3.pdf"
     },
     {
       "rollNo": "25223049",
       "enrollmentNo": "250030",
       "name": "JIYA SHARMA",
+      "fatherName": "KAMLESH SHARMA",
+      "motherName": "SEEMA SHARMA",
       "result": "PASS",
       "spi": 8.08,
       "cpi": 8.55,
@@ -3789,12 +4031,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223049_s126_sem3.pdf"
     },
     {
       "rollNo": "25223050",
       "enrollmentNo": "250579",
       "name": "JOHNSON KUJUR",
+      "fatherName": "PRABHUDAN KUJUR",
+      "motherName": "DAULEN KUJUR",
       "result": "PASS",
       "spi": 6.5,
       "cpi": 6.86,
@@ -3866,12 +4113,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223050_s126_sem3.pdf"
     },
     {
       "rollNo": "25223051",
       "enrollmentNo": "250057",
       "name": "JUHI KARTIK",
+      "fatherName": "RAKESH KUMAR",
+      "motherName": "ARTI DEVI",
       "result": "PASS",
       "spi": 8.66,
       "cpi": 8.91,
@@ -3943,12 +4195,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223051_s126_sem3.pdf"
     },
     {
       "rollNo": "25223052",
       "enrollmentNo": "250053",
       "name": "JUNEDREHMAN MALIK",
+      "fatherName": "SHAMIMAHMAD MALIK",
+      "motherName": "HAJRA BI MALIK",
       "result": "PASS",
       "spi": 8.33,
       "cpi": 7.8,
@@ -4020,12 +4277,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223052_s126_sem3.pdf"
     },
     {
       "rollNo": "25223053",
       "enrollmentNo": "250083",
       "name": "KASHISH SRIVASTAVA",
+      "fatherName": "NITIN SRIVASTAVA",
+      "motherName": "SHIVYA SRIVASTAVA",
       "result": "PASS",
       "spi": 8.83,
       "cpi": 8.38,
@@ -4097,12 +4359,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223053_s126_sem3.pdf"
     },
     {
       "rollNo": "25223054",
       "enrollmentNo": "250102",
       "name": "KAUSHIK TRIVEDI",
+      "fatherName": "ANIL TRIVEDI",
+      "motherName": "DAKSHA TRIVEDI",
       "result": "PASS",
       "spi": 8.41,
       "cpi": 8.08,
@@ -4174,12 +4441,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223054_s126_sem3.pdf"
     },
     {
       "rollNo": "25223055",
       "enrollmentNo": "250084",
       "name": "KOMAL PRASAD SAHU",
+      "fatherName": "ROHIT KUMAR SAHU",
+      "motherName": "LUBHAVATI SAHU",
       "result": "PASS",
       "spi": 7.16,
       "cpi": 7.22,
@@ -4251,12 +4523,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223055_s126_sem3.pdf"
     },
     {
       "rollNo": "25223056",
       "enrollmentNo": "250050",
       "name": "KULDEEP SHARMA",
+      "fatherName": "GAJANAND SHARMA",
+      "motherName": "LAXMI SHARMA",
       "result": "PASS",
       "spi": 7.08,
       "cpi": 6.11,
@@ -4328,12 +4605,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223056_s126_sem3.pdf"
     },
     {
       "rollNo": "25223057",
       "enrollmentNo": "250032",
       "name": "KUNAL DEWATWAL",
+      "fatherName": "GIRDHARI DEWATWAL",
+      "motherName": "RADHA DEWATWAL",
       "result": "PASS",
       "spi": 8.16,
       "cpi": 7.8,
@@ -4405,12 +4687,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223057_s126_sem3.pdf"
     },
     {
       "rollNo": "25223058",
       "enrollmentNo": "250035",
       "name": "MAYANK GUPTA",
+      "fatherName": "MAHENDRA GUPTA",
+      "motherName": "NEELAM GUPTA",
       "result": "PASS",
       "spi": 7.75,
       "cpi": 7.52,
@@ -4482,12 +4769,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223058_s126_sem3.pdf"
     },
     {
       "rollNo": "25223059",
       "enrollmentNo": "250076",
       "name": "MD ARIB KHAN",
+      "fatherName": "MD NASIM KHAN",
+      "motherName": "RUKSANA",
       "result": "PASS",
       "spi": 8.83,
       "cpi": 8.75,
@@ -4559,12 +4851,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223059_s126_sem3.pdf"
     },
     {
       "rollNo": "25223060",
       "enrollmentNo": "250145",
       "name": "MEMON AMANULLAH DILAWARBHAI",
+      "fatherName": "DILAWARBHAI",
+      "motherName": "SHAHENAZ",
       "result": "PASS",
       "spi": 9.5,
       "cpi": 8.91,
@@ -4636,12 +4933,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223060_s126_sem3.pdf"
     },
     {
       "rollNo": "25223061",
       "enrollmentNo": "250086",
       "name": "MOHD SAQUIB",
+      "fatherName": "LATE MR. HAFEEZ AHMAD",
+      "motherName": "MRS. ISHRAT JAHAN",
       "result": "PASS",
       "spi": 7.0,
       "cpi": 7.41,
@@ -4713,12 +5015,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223061_s126_sem3.pdf"
     },
     {
       "rollNo": "25223062",
       "enrollmentNo": "250051",
       "name": "NEERAJ KUMAR",
+      "fatherName": "RAMHET KARAN",
+      "motherName": "RAVEETA KARAN",
       "result": "PASS",
       "spi": 8.08,
       "cpi": 8.69,
@@ -4790,12 +5097,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223062_s126_sem3.pdf"
     },
     {
       "rollNo": "25223063",
       "enrollmentNo": "250067",
       "name": "NIKHIL PATIDAR",
+      "fatherName": "LOKESH PATIDAR",
+      "motherName": "PAVITRA PATIDAR",
       "result": "PASS",
       "spi": 7.91,
       "cpi": 8.8,
@@ -4867,12 +5179,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223063_s126_sem3.pdf"
     },
     {
       "rollNo": "25223064",
       "enrollmentNo": "250072",
       "name": "NIKITA PATIDAR",
+      "fatherName": "BHOJRAJ PATIDAR",
+      "motherName": "LALITA PATIDAR",
       "result": "PASS",
       "spi": 6.75,
       "cpi": 7.16,
@@ -4944,12 +5261,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223064_s126_sem3.pdf"
     },
     {
       "rollNo": "25223065",
       "enrollmentNo": "250042",
       "name": "NISHANT KUMAR",
+      "fatherName": "KALKA PRASAD",
+      "motherName": "GOMTI DEVI",
       "result": "PASS",
       "spi": 7.16,
       "cpi": 8.08,
@@ -5021,12 +5343,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223065_s126_sem3.pdf"
     },
     {
       "rollNo": "25223066",
       "enrollmentNo": "250039",
       "name": "NITISH KUMAR",
+      "fatherName": "DEOPUJAN PRAJAPATI",
+      "motherName": "CHINTA DEVI",
       "result": "PASS",
       "spi": 9.33,
       "cpi": 8.02,
@@ -5098,12 +5425,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223066_s126_sem3.pdf"
     },
     {
       "rollNo": "25223067",
       "enrollmentNo": "250088",
       "name": "PRAFFUL TYAGI",
+      "fatherName": "LATE SUSHIL TYAGI",
+      "motherName": "KAVITA TYAGI",
       "result": "FAIL",
       "spi": null,
       "cpi": null,
@@ -5175,12 +5507,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223067_s126_sem3.pdf"
     },
     {
       "rollNo": "25223068",
       "enrollmentNo": "250107",
       "name": "PRASHANT",
+      "fatherName": "AJAY MITTAL",
+      "motherName": "SONIA MITTAL",
       "result": "PASS",
       "spi": 9.75,
       "cpi": 9.38,
@@ -5252,12 +5589,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223068_s126_sem3.pdf"
     },
     {
       "rollNo": "25223069",
       "enrollmentNo": "250583",
       "name": "PRATEEK GIRISH DESHPANDE",
+      "fatherName": "GIRISH DESHPANDE",
+      "motherName": "NAMRATA DESHPANDE",
       "result": "PASS",
       "spi": 8.33,
       "cpi": 8.44,
@@ -5329,12 +5671,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223069_s126_sem3.pdf"
     },
     {
       "rollNo": "25223070",
       "enrollmentNo": "250061",
       "name": "PRATEEK KAUSHAL",
+      "fatherName": "SUSHIL KUMAR GUPTA",
+      "motherName": "SUNITA",
       "result": "PASS",
       "spi": 6.41,
       "cpi": 6.5,
@@ -5406,12 +5753,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223070_s126_sem3.pdf"
     },
     {
       "rollNo": "25223071",
       "enrollmentNo": "250108",
       "name": "PRATIK BHAMAWAT",
+      "fatherName": "PANKAJ BHAMAWAT",
+      "motherName": "VIDYA BHAMAWAT",
       "result": "PASS",
       "spi": 6.41,
       "cpi": 6.44,
@@ -5483,12 +5835,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223071_s126_sem3.pdf"
     },
     {
       "rollNo": "25223072",
       "enrollmentNo": "250111",
       "name": "RAHUL KUMAR",
+      "fatherName": "RADHE SHYAM",
+      "motherName": "DINESHIYA BAI",
       "result": "PASS",
       "spi": 8.41,
       "cpi": 8.36,
@@ -5560,12 +5917,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223072_s126_sem3.pdf"
     },
     {
       "rollNo": "25223073",
       "enrollmentNo": "250070",
       "name": "RAJ NANDINI TOPPO",
+      "fatherName": "KAMAL TOPPO",
+      "motherName": "JAMUNA KOYA",
       "result": "PASS",
       "spi": 7.5,
       "cpi": 7.19,
@@ -5637,12 +5999,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223073_s126_sem3.pdf"
     },
     {
       "rollNo": "25223074",
       "enrollmentNo": "250112",
       "name": "RAJEEV RANJAN",
+      "fatherName": "RAMESH KUMAR SHARMA",
+      "motherName": "NEELAM DEVI",
       "result": "PASS",
       "spi": 6.75,
       "cpi": 6.91,
@@ -5714,12 +6081,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223074_s126_sem3.pdf"
     },
     {
       "rollNo": "25223075",
       "enrollmentNo": "250062",
       "name": "RAJMANI KUMAR",
+      "fatherName": "MANOJ KUMAR",
+      "motherName": "SHYAMA DEVI",
       "result": "PASS",
       "spi": 9.66,
       "cpi": 8.91,
@@ -5791,12 +6163,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223075_s126_sem3.pdf"
     },
     {
       "rollNo": "25223076",
       "enrollmentNo": "250090",
       "name": "RANJIT KUMAR",
+      "fatherName": "MAHESH RAM",
+      "motherName": "CHINTAMANI",
       "result": "PASS",
       "spi": 8.5,
       "cpi": 8.08,
@@ -5868,12 +6245,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223076_s126_sem3.pdf"
     },
     {
       "rollNo": "25223077",
       "enrollmentNo": "250101",
       "name": "RATNESH KUMAR",
+      "fatherName": "SHIVSHANKAR CHAUDHARY",
+      "motherName": "RENU KUMARI",
       "result": "PASS",
       "spi": 8.66,
       "cpi": 8.22,
@@ -5945,12 +6327,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223077_s126_sem3.pdf"
     },
     {
       "rollNo": "25223078",
       "enrollmentNo": "250581",
       "name": "RAUSHNI KUMARI",
+      "fatherName": "VINAY PRASAD",
+      "motherName": "MUNNI DEVI",
       "result": "FAIL",
       "spi": null,
       "cpi": null,
@@ -6022,12 +6409,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223078_s126_sem3.pdf"
     },
     {
       "rollNo": "25223080",
       "enrollmentNo": "250075",
       "name": "SAHIL",
+      "fatherName": "MANOHAR SINGH",
+      "motherName": "ANITA KANWAR",
       "result": "PASS",
       "spi": 5.83,
       "cpi": 6.19,
@@ -6099,12 +6491,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223080_s126_sem3.pdf"
     },
     {
       "rollNo": "25223081",
       "enrollmentNo": "250021",
       "name": "SAHIL SINGH",
+      "fatherName": "CHANDRVEER SINGH",
+      "motherName": "NITU SINGH",
       "result": "PASS",
       "spi": 6.75,
       "cpi": 7.36,
@@ -6176,12 +6573,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223081_s126_sem3.pdf"
     },
     {
       "rollNo": "25223082",
       "enrollmentNo": "250092",
       "name": "SANDEEP VISHNOI",
+      "fatherName": "HANJARI MAL",
+      "motherName": "SUGANI DEVI",
       "result": "PASS",
       "spi": 7.25,
       "cpi": 7.41,
@@ -6253,12 +6655,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223082_s126_sem3.pdf"
     },
     {
       "rollNo": "25223083",
       "enrollmentNo": "250082",
       "name": "SANJANA",
+      "fatherName": "MUKESH JI",
+      "motherName": "REKHA BAI",
       "result": "PASS",
       "spi": 7.41,
       "cpi": 7.19,
@@ -6330,12 +6737,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223083_s126_sem3.pdf"
     },
     {
       "rollNo": "25223084",
       "enrollmentNo": "250580",
       "name": "SANJANA KUMARI",
+      "fatherName": "SUBODH KUMAR",
+      "motherName": "VINITA DEVI",
       "result": "PASS",
       "spi": 7.5,
       "cpi": 7.69,
@@ -6407,12 +6819,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223084_s126_sem3.pdf"
     },
     {
       "rollNo": "25223085",
       "enrollmentNo": "250095",
       "name": "SATISH GURULINGAPPA PADANUR",
+      "fatherName": "GURULINGAPPA",
+      "motherName": "NEELABAI",
       "result": "FAIL",
       "spi": null,
       "cpi": null,
@@ -6484,12 +6901,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223085_s126_sem3.pdf"
     },
     {
       "rollNo": "25223086",
       "enrollmentNo": "250098",
       "name": "SAYAN SAHA",
+      "fatherName": "SUNIL SAHA",
+      "motherName": "JYOTSNA SAHA GHOSH",
       "result": "PASS",
       "spi": 8.91,
       "cpi": 8.72,
@@ -6561,12 +6983,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223086_s126_sem3.pdf"
     },
     {
       "rollNo": "25223087",
       "enrollmentNo": "250052",
       "name": "SHAAN ALAM",
+      "fatherName": "AFTAB ALAM",
+      "motherName": "SAKINA BANO",
       "result": "PASS",
       "spi": 8.08,
       "cpi": 7.97,
@@ -6638,12 +7065,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223087_s126_sem3.pdf"
     },
     {
       "rollNo": "25223088",
       "enrollmentNo": "250578",
       "name": "SHASHANK JAISWAL",
+      "fatherName": "VIJAY KUMAR JAISWAL",
+      "motherName": "SARITA JAISWAL",
       "result": "PASS",
       "spi": 7.25,
       "cpi": 6.97,
@@ -6715,12 +7147,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223088_s126_sem3.pdf"
     },
     {
       "rollNo": "25223089",
       "enrollmentNo": "250046",
       "name": "SHIVAM PATIDAR",
+      "fatherName": "SANTOSH PATIDAR",
+      "motherName": "SUNITA PATIDAR",
       "result": "PASS",
       "spi": 7.91,
       "cpi": 8.38,
@@ -6792,12 +7229,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223089_s126_sem3.pdf"
     },
     {
       "rollNo": "25223090",
       "enrollmentNo": "250115",
       "name": "SHIVANI SHARMA",
+      "fatherName": "ANIL KUMAR SHARMA",
+      "motherName": "PAVITRA DEVI",
       "result": "PASS",
       "spi": 8.5,
       "cpi": 8.69,
@@ -6869,12 +7311,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223090_s126_sem3.pdf"
     },
     {
       "rollNo": "25223091",
       "enrollmentNo": "250068",
       "name": "SHUBHANKAR NAYAK",
+      "fatherName": "JAY SHANKAR NAYAK",
+      "motherName": "SAVITRI NAYAK",
       "result": "PASS",
       "spi": 7.25,
       "cpi": 6.86,
@@ -6946,12 +7393,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223091_s126_sem3.pdf"
     },
     {
       "rollNo": "25223092",
       "enrollmentNo": "250110",
       "name": "SINGH SUMIT RAMBEER",
+      "fatherName": "RAMBEER SINGH",
+      "motherName": "SATYAWATI SINGH",
       "result": "PASS",
       "spi": 7.58,
       "cpi": 8.0,
@@ -7023,12 +7475,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223092_s126_sem3.pdf"
     },
     {
       "rollNo": "25223093",
       "enrollmentNo": "250025",
       "name": "SNEHA OMAR",
+      "fatherName": "RAMKISHAN GUPTA",
+      "motherName": "RASHMI OMAR",
       "result": "PASS",
       "spi": 7.0,
       "cpi": 7.11,
@@ -7100,12 +7557,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223093_s126_sem3.pdf"
     },
     {
       "rollNo": "25223094",
       "enrollmentNo": "250078",
       "name": "SURAJ",
+      "fatherName": "MUKESH SHARMA",
+      "motherName": "SANJAY SHARMA",
       "result": "PASS",
       "spi": 8.08,
       "cpi": 8.41,
@@ -7177,12 +7639,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223094_s126_sem3.pdf"
     },
     {
       "rollNo": "25223095",
       "enrollmentNo": "250056",
       "name": "TANISHA ARYA",
+      "fatherName": "RAJESH ARYA",
+      "motherName": "GAYTRI ARYA",
       "result": "PASS",
       "spi": 8.66,
       "cpi": 8.94,
@@ -7254,12 +7721,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223095_s126_sem3.pdf"
     },
     {
       "rollNo": "25223096",
       "enrollmentNo": "250103",
       "name": "TATIKONDA NAGA VENKATA AVANISH",
+      "fatherName": "TATIKONDA G.N.S SRINIVAS",
+      "motherName": "TATIKONDA LAKSHMI SWAPNA",
       "result": "PASS",
       "spi": 7.33,
       "cpi": 8.25,
@@ -7331,12 +7803,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223096_s126_sem3.pdf"
     },
     {
       "rollNo": "25223097",
       "enrollmentNo": "250073",
       "name": "TIWARI LALIT DINESH",
+      "fatherName": "DINESH TIWARI",
+      "motherName": "ABHA TIWARI",
       "result": "FAIL",
       "spi": null,
       "cpi": null,
@@ -7408,12 +7885,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223097_s126_sem3.pdf"
     },
     {
       "rollNo": "25223098",
       "enrollmentNo": "250034",
       "name": "UDAY KUSHWAH",
+      "fatherName": "BHAGAWAN SINGH",
+      "motherName": "HEM LATA DEVI",
       "result": "FAIL",
       "spi": null,
       "cpi": null,
@@ -7485,12 +7967,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223098_s126_sem3.pdf"
     },
     {
       "rollNo": "25223099",
       "enrollmentNo": "250109",
       "name": "UMESH PRAJAPATI",
+      "fatherName": "KAMLESH PRAJAPATI",
+      "motherName": "SUSHMA DEVI",
       "result": "PASS",
       "spi": 6.41,
       "cpi": 6.58,
@@ -7562,12 +8049,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223099_s126_sem3.pdf"
     },
     {
       "rollNo": "25223100",
       "enrollmentNo": "250020",
       "name": "URVASHI RAJPOOT",
+      "fatherName": "KAMLESH RAJPOOT",
+      "motherName": "SUNITA RAJPOOT",
       "result": "PASS",
       "spi": 7.91,
       "cpi": 7.86,
@@ -7639,12 +8131,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223100_s126_sem3.pdf"
     },
     {
       "rollNo": "25223101",
       "enrollmentNo": "250045",
       "name": "VAIBHAV JAISWAL",
+      "fatherName": "PRADEEP KUMAR JAISWAL",
+      "motherName": "MANORAMA JAISWAL",
       "result": "PASS",
       "spi": 7.25,
       "cpi": 8.41,
@@ -7716,12 +8213,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223101_s126_sem3.pdf"
     },
     {
       "rollNo": "25223102",
       "enrollmentNo": "250055",
       "name": "VEERU KUMAR",
+      "fatherName": "RAMUDAGAR SAHANI",
+      "motherName": "GIRISH DEVI",
       "result": "PASS",
       "spi": 6.5,
       "cpi": 6.58,
@@ -7793,12 +8295,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223102_s126_sem3.pdf"
     },
     {
       "rollNo": "25223103",
       "enrollmentNo": "250074",
       "name": "VERNIKA",
+      "fatherName": "YATENDER",
+      "motherName": "ANJU",
       "result": "PASS",
       "spi": 8.25,
       "cpi": 7.88,
@@ -7870,12 +8377,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223103_s126_sem3.pdf"
     },
     {
       "rollNo": "25223104",
       "enrollmentNo": "250117",
       "name": "VIDHI MESHRAM",
+      "fatherName": "KIRANKUMAR MESHRAM",
+      "motherName": "VIBHA KIRANKUMAR MESHRAM",
       "result": "PASS",
       "spi": 5.91,
       "cpi": 5.97,
@@ -7947,12 +8459,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223104_s126_sem3.pdf"
     },
     {
       "rollNo": "25223105",
       "enrollmentNo": "250071",
       "name": "VIKAS PANDEY",
+      "fatherName": "SANTOSH KUMAR PANDEY",
+      "motherName": "RANJANA PANDEY",
       "result": "PASS",
       "spi": 6.66,
       "cpi": 7.33,
@@ -8024,12 +8541,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223105_s126_sem3.pdf"
     },
     {
       "rollNo": "25223106",
       "enrollmentNo": "250077",
       "name": "VINEET RAJPOOT",
+      "fatherName": "ROOP SINGH",
+      "motherName": "SAROJ",
       "result": "PASS",
       "spi": 6.5,
       "cpi": 6.88,
@@ -8101,12 +8623,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223106_s126_sem3.pdf"
     },
     {
       "rollNo": "25223107",
       "enrollmentNo": "250079",
       "name": "VUNGNGAIHKIM",
+      "fatherName": "H TUALZAPAU",
+      "motherName": "THIANNIANG",
       "result": "FAIL",
       "spi": null,
       "cpi": null,
@@ -8178,12 +8705,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223107_s126_sem3.pdf"
     },
     {
       "rollNo": "25223108",
       "enrollmentNo": "250031",
       "name": "YASH HARISHCHANDRA DAMARE",
+      "fatherName": "HARISHCHANDRA DAMARE",
+      "motherName": "LATA DAMARE",
       "result": "PASS",
       "spi": 7.0,
       "cpi": 7.75,
@@ -8255,12 +8787,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223108_s126_sem3.pdf"
     },
     {
       "rollNo": "25223109",
       "enrollmentNo": "250097",
       "name": "YASHRAJ AHARI",
+      "fatherName": "MAHESH AHARI",
+      "motherName": "RAMILA AHARI",
       "result": "PASS",
       "spi": 7.41,
       "cpi": 7.36,
@@ -8332,12 +8869,17 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223109_s126_sem3.pdf"
     },
     {
       "rollNo": "25223110",
       "enrollmentNo": "250063",
       "name": "YUVRAJ SINGH",
+      "fatherName": "BACHU KUMAR SINGH",
+      "motherName": "REENA SINGH",
       "result": "PASS",
       "spi": 8.91,
       "cpi": 8.36,
@@ -8409,7 +8951,10 @@
           "credits": 2,
           "standardCredits": 2
         }
-      ]
+      ],
+      "declarationDate": "11/12/2026",
+      "objectionDeadline": "13/12/2026",
+      "sourceFile": "result_25223110_s126_sem3.pdf"
     }
   ]
 }

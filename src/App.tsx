@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { GitCompare, X } from 'lucide-react';
 import rawData from './data/results_data.json';
+import { DEVELOPER_INSTAGRAM, DEVELOPER_NAME, DEVELOPER_SITE } from './credits';
 import { CommandPalette } from './components/CommandPalette';
 import { CompareView } from './components/CompareView';
-import { DeveloperCredit } from './components/DeveloperCredit';
 import { DirectoryView } from './components/DirectoryView';
 import { LabToolsView } from './components/LabToolsView';
 import { Navbar, type ActiveTab } from './components/Navbar';
@@ -19,26 +19,21 @@ export function App() {
 
   const [activeTab, setActiveTab] = useState<ActiveTab>('recap');
   const [selectedStudent, setSelectedStudent] = useState<EnrichedStudent | null>(null);
-  const [compareRolls, setCompareRolls] = useState<string[]>([]);
-  const [labRoll, setLabRoll] = useState<string>(batch.students[0].rollNo);
+  const [compareRolls, setCompareRolls] = useState<string[]>(['25223068', '25223041']);
+  const [labRoll, setLabRoll] = useState<string>('25223100');
   const [commandOpen, setCommandOpen] = useState(false);
 
   // Sync URL hash on mount & hashchange for shareable links
   useEffect(() => {
     const applyHash = () => {
       const hash = window.location.hash.replace(/^#/, '');
-      if (!hash) {
-        setSelectedStudent(null);
-        setActiveTab('recap');
-        return;
-      }
+      if (!hash) return;
       if (hash === 'recap' || hash === 'directory' || hash === 'compare' || hash === 'lab') {
-        setSelectedStudent(null);
         setActiveTab(hash);
       } else if (hash.startsWith('student/')) {
         const roll = hash.slice('student/'.length);
         const found = batch.students.find((s) => s.rollNo === roll);
-        setSelectedStudent(found ?? null);
+        if (found) setSelectedStudent(found);
       } else if (hash.startsWith('compare/')) {
         const rolls = hash
           .slice('compare/'.length)
@@ -46,7 +41,6 @@ export function App() {
           .filter((r) => batch.students.some((s) => s.rollNo === r))
           .slice(0, 4);
         if (rolls.length > 0) {
-          setSelectedStudent(null);
           setCompareRolls(rolls);
           setActiveTab('compare');
         }
@@ -72,7 +66,7 @@ export function App() {
   const handleSelectTab = useCallback((tab: ActiveTab) => {
     setActiveTab(tab);
     window.location.hash = tab;
-    window.scrollTo({ top: 0 });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
   const handleSelectStudent = useCallback((student: EnrichedStudent) => {
@@ -82,11 +76,8 @@ export function App() {
 
   const handleCloseStudent = useCallback(() => {
     setSelectedStudent(null);
-    const target = activeTab === 'compare' && compareRolls.length
-      ? `compare/${compareRolls.join(',')}`
-      : activeTab;
-    window.history.replaceState(null, '', `#${target}`);
-  }, [activeTab, compareRolls]);
+    window.location.hash = activeTab;
+  }, [activeTab]);
 
   const handleToggleCompare = useCallback((rollNo: string) => {
     setCompareRolls((prev) => {
@@ -97,11 +88,10 @@ export function App() {
   }, []);
 
   const handleComparePair = useCallback((rolls: string[]) => {
-    setSelectedStudent(null);
     setCompareRolls(rolls.slice(0, 4));
     setActiveTab('compare');
     window.location.hash = `compare/${rolls.slice(0, 4).join(',')}`;
-    window.scrollTo({ top: 0 });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
   const handleRandomBattle = useCallback(() => {
@@ -113,15 +103,14 @@ export function App() {
   }, [batch.students, handleComparePair]);
 
   const handleOpenLab = useCallback((rollNo: string) => {
-    setSelectedStudent(null);
     setLabRoll(rollNo);
     setActiveTab('lab');
     window.location.hash = 'lab';
-    window.scrollTo({ top: 0 });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="ambient-backdrop architectural-grid min-h-screen flex flex-col">
       <Navbar
         activeTab={activeTab}
         onSelectTab={handleSelectTab}
@@ -136,6 +125,7 @@ export function App() {
             batch={batch}
             onSelectStudent={handleSelectStudent}
             onNavigate={handleSelectTab}
+            onComparePair={handleComparePair}
           />
         )}
 
@@ -169,38 +159,54 @@ export function App() {
 
       {/* Floating Compare Tray when browsing directory/recap */}
       {activeTab !== 'compare' && compareRolls.length > 0 && (
-        <div className="fixed bottom-4 right-4 z-30 flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-2">
+        <div className="fixed bottom-4 right-4 z-30 flex items-center gap-2 rounded-full border border-[#2E2E2E] bg-[#111111]/95 px-3.5 py-2 shadow-[0_12px_40px_rgba(0,0,0,0.75)] backdrop-blur-md">
           <GitCompare className="h-3.5 w-3.5 text-indigo-400" />
-          <span className="font-mono text-xs text-copy">
-            {compareRolls.length} selected
+          <span className="font-mono text-xs text-[#E5E5E5]">
+            {compareRolls.length} queued
           </span>
           <button
             type="button"
             onClick={() => handleSelectTab('compare')}
-            className="rounded-full bg-indigo-500/20 px-2.5 py-0.5 font-mono text-micro font-semibold text-indigo-200 hover:bg-indigo-500/30"
+            className="rounded-full bg-indigo-500/20 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-indigo-200 hover:bg-indigo-500/30"
           >
             Compare →
           </button>
           <button
             type="button"
             onClick={() => setCompareRolls([])}
-            className="text-quiet hover:text-white"
-            aria-label="Clear comparison"
+            className="text-[#666666] hover:text-white"
+            title="Clear compare tray"
           >
             <X className="h-3.5 w-3.5" />
           </button>
         </div>
       )}
 
-      <footer className="border-t border-line py-6">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-start justify-between gap-4 px-4 pb-8 sm:px-6">
-          <div className="text-sm text-copy">
-            NIT Raipur · MCA Semester III
-            <p className="mt-1 text-caption text-quiet">
-              Provisional MIS results · {batch.students.length} of {dataset.meta.rollRange.expectedCount} records available
+      {/* Footer */}
+      <footer className="border-t border-[#262626] bg-[#0A0A0A]/90 py-6">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 font-mono text-[11px] uppercase tracking-[0.1em] text-[#666666] sm:px-6">
+          <div>
+            <span>
+              {dataset.meta.institute} · {dataset.meta.program} · {dataset.meta.semester}
+            </span>
+            <p className="mt-1.5 normal-case tracking-normal text-[#888888]">
+              Developed by{' '}
+              <a href={`https://${DEVELOPER_SITE}`} className="underline underline-offset-2 hover:text-[#E5E5E5]">
+                {DEVELOPER_NAME}
+              </a>
+              {' · '}
+              <a
+                href={`https://www.instagram.com/${DEVELOPER_INSTAGRAM}/`}
+                className="underline underline-offset-2 hover:text-[#E5E5E5]"
+              >
+                @{DEVELOPER_INSTAGRAM}
+              </a>
             </p>
           </div>
-          <DeveloperCredit />
+          <span>
+            109 PARSED ({dataset.meta.rollRange.start}–{dataset.meta.rollRange.end}) · PROVISIONAL
+            MIS DATA
+          </span>
         </div>
       </footer>
 

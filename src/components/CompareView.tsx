@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Shuffle, Trophy, UserPlus, X } from 'lucide-react';
+import { Shuffle, Sparkles, Trophy, UserPlus, X } from 'lucide-react';
 import type { BatchAnalytics, EnrichedStudent } from '../types';
 import { GRADE_BADGE_CLASSES, SHORT_SUBJECT_NAMES, SUBJECT_CODES } from '../utils/analytics';
 
@@ -10,7 +10,7 @@ interface CompareViewProps {
   onSelectStudent: (student: EnrichedStudent) => void;
 }
 
-const SLOT_COLORS = ['var(--color-accent)', 'var(--color-sky-500)', 'var(--color-rose-400)', 'var(--color-amber-400)'];
+const SLOT_COLORS = ['#818cf8', '#34d399', '#38bdf8', '#fbbf24'];
 
 export function CompareView({
   batch,
@@ -88,26 +88,28 @@ export function CompareView({
       {/* Header */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <span className="font-mono text-micro uppercase tracking-[0.12em] text-quiet">
-            UP TO 4 RESULTS
+          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#737373]">
+            HEAD-TO-HEAD · UP TO 4 STUDENTS
           </span>
-          <h1 className="mt-1 text-3xl font-black tracking-tight text-ink">
-            Compare results
+          <h1 className="mt-1 text-3xl font-black tracking-tight text-[#F5F5F5]">
+            Compare Scorecards
           </h1>
-          <p className="mt-2 max-w-prose text-sm text-copy">
-            Compare course grades and semester scores side by side. Select a name to open the full result.
-          </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
-            onClick={() => onSetCompareRolls([...new Set(batch.awards
-              .filter((award) => award.id === 'spi' || award.id === 'cpi')
-              .flatMap((award) => award.students.map((student) => student.rollNo)))].slice(0, 4))}
-            className="border border-line bg-surface px-3 py-2 text-sm text-copy hover:border-edge hover:text-ink"
+            onClick={() => onSetCompareRolls(['25223068', '25223041'])}
+            className="rounded-lg border border-[#262626] bg-[#141414] px-3 py-1.5 font-mono text-xs text-[#D4D4D4] hover:border-[#454545] hover:text-white"
           >
-            Highest SPI and CPI
+            #1 SPI vs #1 CPI
+          </button>
+          <button
+            type="button"
+            onClick={() => onSetCompareRolls(['25223066', '25223075', '25223043'])}
+            className="rounded-lg border border-[#262626] bg-[#141414] px-3 py-1.5 font-mono text-xs text-[#D4D4D4] hover:border-[#454545] hover:text-white"
+          >
+            Top 3 Surge
           </button>
           <button
             type="button"
@@ -115,21 +117,20 @@ export function CompareView({
             className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-400/40 bg-indigo-500/15 px-3 py-1.5 font-mono text-xs text-indigo-200 hover:bg-indigo-500/25"
           >
             <Shuffle className="h-3.5 w-3.5" />
-            Random pair
+            Random 1v1
           </button>
         </div>
       </div>
 
       {/* Picker & Active Chips */}
-      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface p-4">
-        <div className="flex min-w-0 items-center gap-2">
-          <UserPlus className="h-4 w-4 text-quiet" />
+      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[#262626] bg-[#0E0E0E] p-4">
+        <div className="flex items-center gap-2">
+          <UserPlus className="h-4 w-4 text-[#737373]" />
           <select
-            aria-label="Add a result to compare"
             value={pickerValue}
             disabled={compareRolls.length >= 4}
             onChange={(e) => addStudent(e.target.value)}
-            className="min-w-0 rounded-lg border border-line bg-canvas px-3 py-2 font-mono text-xs text-ink focus:outline-none disabled:opacity-50"
+            className="rounded-lg border border-[#262626] bg-[#0A0A0A] px-3 py-2 font-mono text-xs text-[#EDEDED] focus:outline-none disabled:opacity-50"
           >
             <option value="">
               {compareRolls.length >= 4 ? 'Max 4 students selected' : '+ Add student to compare...'}
@@ -148,7 +149,7 @@ export function CompareView({
           {selectedStudents.map((s, idx) => (
             <div
               key={s.rollNo}
-              className="inline-flex items-center gap-2 rounded-lg border border-line bg-raised px-2.5 py-1.5 text-xs"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#2E2E2E] bg-[#161616] px-2.5 py-1.5 text-xs"
             >
               <span
                 className="h-2.5 w-2.5 rounded-full"
@@ -157,17 +158,15 @@ export function CompareView({
               <button
                 type="button"
                 onClick={() => onSelectStudent(s)}
-                className="result-action text-left font-medium"
-                aria-label={`View result for ${s.name}`}
+                className="font-medium text-[#F5F5F5] hover:underline"
               >
-                {s.name} ↗
+                {s.name}
               </button>
-              <span className="font-mono text-micro text-quiet">{s.rollNo.slice(-3)}</span>
+              <span className="font-mono text-[10px] text-[#737373]">{s.rollNo.slice(-3)}</span>
               <button
                 type="button"
                 onClick={() => removeStudent(s.rollNo)}
-                aria-label={`Remove ${s.name} from comparison`}
-                className="text-quiet hover:text-rose-400"
+                className="text-[#737373] hover:text-rose-400"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -175,29 +174,32 @@ export function CompareView({
           ))}
         </div>
 
-        <label className="ml-auto flex cursor-pointer items-center gap-2 font-mono text-xs text-quiet">
+        <label className="ml-auto flex cursor-pointer items-center gap-2 font-mono text-xs text-[#A3A3A3]">
           <input
             type="checkbox"
             checked={showBatchAvg}
             onChange={(e) => setShowBatchAvg(e.target.checked)}
             className="accent-indigo-400"
           />
-          Show average on chart
+          Overlay Batch Avg
         </label>
       </div>
 
       {selectedStudents.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-line bg-surface p-12 text-center">
-          <p className="text-sm text-quiet">
-            Add a result above to compare it with the batch, or pick a random pair.
+        <div className="rounded-xl border border-dashed border-[#2E2E2E] bg-[#0E0E0E] p-12 text-center">
+          <p className="text-sm text-[#888888]">
+            Select at least one student above (or click Random 1v1) to inspect the radar chart and
+            subject battle table.
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-px border border-line bg-line lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]">
+        <div className="grid grid-cols-1 gap-px border border-[#262626] bg-[#262626] lg:grid-cols-[390px_1fr]">
           {/* Left: Radar Chart */}
-          <div className="min-w-0 bg-surface p-4 sm:p-6">
-            <h2 className="text-lg font-bold text-ink">Course grade profile</h2>
-            <p className="mt-1 text-sm text-quiet">Each spoke is one course. The outer edge represents 10 grade points.</p>
+          <div className="bg-[#0E0E0E] p-6">
+            <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#737373]">
+              7-AXIS SUBJECT RADAR
+            </span>
+            <h2 className="mt-1 text-lg font-bold text-[#F5F5F5]">Shape of Performance</h2>
 
             <svg viewBox="0 0 380 380" className="mx-auto mt-4 w-full max-w-[360px]">
               {/* Concentric rings */}
@@ -206,7 +208,7 @@ export function CompareView({
                   key={ring}
                   points={SUBJECT_CODES.map((_, idx) => radarPoint(idx, ring).join(',')).join(' ')}
                   fill="none"
-                  stroke={ring === 10 ? 'var(--color-edge)' : 'var(--color-line)'}
+                  stroke={ring === 10 ? '#333333' : '#1E1E1E'}
                   strokeWidth="1"
                 />
               ))}
@@ -217,13 +219,13 @@ export function CompareView({
                 const [lx, ly] = radarPoint(idx, 11.7);
                 return (
                   <g key={code}>
-                    <line x1={cx} y1={cy} x2={x2} y2={y2} stroke="var(--color-line)" strokeWidth="1" />
+                    <line x1={cx} y1={cy} x2={x2} y2={y2} stroke="#222222" strokeWidth="1" />
                     <text
                       x={lx}
                       y={ly}
                       textAnchor="middle"
                       dominantBaseline="middle"
-                      fill="var(--color-copy)"
+                      fill="#A3A3A3"
                       fontSize="10"
                       fontFamily="JetBrains Mono"
                     >
@@ -238,7 +240,7 @@ export function CompareView({
                 <polygon
                   points={batchAvgPolygon}
                   fill="rgba(255,255,255,0.04)"
-                  stroke="var(--color-quiet)"
+                  stroke="#737373"
                   strokeDasharray="4 4"
                   strokeWidth="1.5"
                 />
@@ -264,9 +266,9 @@ export function CompareView({
             </svg>
 
             {/* Legend */}
-            <div className="mt-2 flex flex-wrap justify-center gap-3 font-mono text-micro">
+            <div className="mt-2 flex flex-wrap justify-center gap-3 font-mono text-[11px]">
               {selectedStudents.map((s, idx) => (
-                <span key={s.rollNo} className="flex items-center gap-1.5 text-copy">
+                <span key={s.rollNo} className="flex items-center gap-1.5 text-[#D4D4D4]">
                   <span
                     className="h-2.5 w-2.5 rounded-sm"
                     style={{ backgroundColor: SLOT_COLORS[idx % SLOT_COLORS.length] }}
@@ -275,8 +277,8 @@ export function CompareView({
                 </span>
               ))}
               {showBatchAvg && (
-                <span className="flex items-center gap-1.5 text-quiet">
-                  <span className="h-0.5 w-3 border-t border-dashed border-edge" />
+                <span className="flex items-center gap-1.5 text-[#737373]">
+                  <span className="h-0.5 w-3 border-t border-dashed border-[#737373]" />
                   Batch Avg
                 </span>
               )}
@@ -284,63 +286,58 @@ export function CompareView({
           </div>
 
           {/* Right: Side-by-side Table & Verdict */}
-          <div className="min-w-0 bg-surface p-4 sm:p-6">
-            <h2 className="text-lg font-bold text-ink">Scores and grades</h2>
-            <p className="mt-1 mb-3 text-sm text-quiet">
-              Semester SPI and cumulative CPI averages use published scores. A * marks a grade-based SPI estimate.
-            </p>
-            <p className="mb-2 text-caption text-quiet sm:hidden">Scroll across to see all columns.</p>
-            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Side-by-side grades">
+          <div className="flex flex-col justify-between bg-[#0E0E0E] p-6">
+            <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left text-xs">
                 <thead>
-                  <tr className="border-b border-line font-mono text-micro uppercase tracking-[0.1em] text-quiet">
-                    <th className="min-w-24 py-2.5 pr-4">Metric / Course</th>
+                  <tr className="border-b border-[#262626] font-mono text-[10px] uppercase tracking-[0.1em] text-[#737373]">
+                    <th className="py-2.5 pr-4">Metric / Subject</th>
                     {selectedStudents.map((s, idx) => (
                       <th key={s.rollNo} className="px-3 py-2.5 text-center">
-                        <div className="flex items-center justify-center gap-1.5 text-ink">
+                        <div className="flex items-center justify-center gap-1.5 text-[#F5F5F5]">
                           <span
                             className="h-2 w-2 rounded-full"
                             style={{ backgroundColor: SLOT_COLORS[idx % SLOT_COLORS.length] }}
                           />
                           <span>{s.name.split(' ')[0]}</span>
                         </div>
-                        <div className="mt-0.5 text-micro text-quiet">{s.rollNo}</div>
+                        <div className="mt-0.5 text-[10px] text-[#666666]">{s.rollNo}</div>
                       </th>
                     ))}
                     <th className="py-2.5 pl-3 text-right">Batch Avg</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-line">
+                <tbody className="divide-y divide-[#1D1D1D]">
                   <tr>
-                    <td className="py-2.5 pr-4 font-mono text-quiet">Semester SPI</td>
+                    <td className="py-2.5 pr-4 font-mono text-[#888888]">Sem III SPI</td>
                     {selectedStudents.map((s) => (
-                      <td key={s.rollNo} className="px-3 py-2.5 text-center font-mono-num font-bold text-ink">
+                      <td key={s.rollNo} className="px-3 py-2.5 text-center font-mono-num font-bold text-[#F5F5F5]">
                         {s.spi !== null ? s.spi.toFixed(2) : `${s.estimatedSpi.toFixed(2)}*`}
                       </td>
                     ))}
-                    <td className="py-2.5 pl-3 text-right font-mono-num text-quiet">
+                    <td className="py-2.5 pl-3 text-right font-mono-num text-[#737373]">
                       {batch.meanSpi.toFixed(2)}
                     </td>
                   </tr>
                   <tr>
-                    <td className="py-2.5 pr-4 font-mono text-quiet">Cumulative CPI</td>
+                    <td className="py-2.5 pr-4 font-mono text-[#888888]">Overall CPI</td>
                     {selectedStudents.map((s) => (
-                      <td key={s.rollNo} className="px-3 py-2.5 text-center font-mono-num text-copy">
-                        {s.cpi !== null ? s.cpi.toFixed(2) : '—'}
+                      <td key={s.rollNo} className="px-3 py-2.5 text-center font-mono-num text-[#D4D4D4]">
+                        {s.cpi !== null ? s.cpi.toFixed(2) : s.result}
                       </td>
                     ))}
-                    <td className="py-2.5 pl-3 text-right font-mono-num text-quiet">
+                    <td className="py-2.5 pl-3 text-right font-mono-num text-[#737373]">
                       {batch.meanCpi.toFixed(2)}
                     </td>
                   </tr>
                   <tr>
-                    <td className="py-2.5 pr-4 font-mono text-quiet">Semester rank</td>
+                    <td className="py-2.5 pr-4 font-mono text-[#888888]">Batch Rank (SPI)</td>
                     {selectedStudents.map((s) => (
                       <td key={s.rollNo} className="px-3 py-2.5 text-center font-mono-num text-indigo-300">
                         {s.spiRank ? `#${s.spiRank}` : '—'}
                       </td>
                     ))}
-                    <td className="py-2.5 pl-3 text-right font-mono text-quiet">/ {batch.passedStudents.length}</td>
+                    <td className="py-2.5 pl-3 text-right font-mono text-[#737373]">/ {batch.passedStudents.length}</td>
                   </tr>
 
                   {SUBJECT_CODES.map((code) => {
@@ -352,8 +349,8 @@ export function CompareView({
                     return (
                       <tr key={code}>
                         <td className="py-2.5 pr-4">
-                          <div className="font-medium text-copy">{stat.name}</div>
-                          <div className="font-mono text-micro text-quiet">{stat.credits} credits</div>
+                          <div className="font-medium text-[#E5E5E5]">{stat.name}</div>
+                          <div className="font-mono text-[10px] text-[#666666]">{stat.credits} credits</div>
                         </td>
                         {selectedStudents.map((s) => {
                           const sub = s.subjectMap[code];
@@ -367,14 +364,14 @@ export function CompareView({
                                   } ${isWinner ? 'ring-1 ring-white/40' : ''}`}
                                 >
                                   {sub.grade}
-                                  <span className="text-micro opacity-75">({sub.gradePoint})</span>
+                                  <span className="text-[10px] opacity-75">({sub.gradePoint})</span>
                                   {isWinner && <Trophy className="h-2.5 w-2.5 text-amber-300" />}
                                 </span>
                               )}
                             </td>
                           );
                         })}
-                        <td className="py-2.5 pl-3 text-right font-mono-num text-quiet">
+                        <td className="py-2.5 pl-3 text-right font-mono-num text-[#737373]">
                           {stat.avgGp.toFixed(2)}
                         </td>
                       </tr>
@@ -385,18 +382,18 @@ export function CompareView({
             </div>
 
             {selectedStudents.length >= 2 && (
-              <div className="mt-6 rounded-lg border border-line bg-canvas p-4">
-                <div className="flex items-center gap-2 font-mono text-micro uppercase tracking-[0.12em] text-indigo-300">
-                  Courses led outright
+              <div className="mt-6 rounded-lg border border-[#262626] bg-[#0A0A0A] p-4">
+                <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-indigo-300">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  TALE OF THE TAPE
                 </div>
-                <p className="mt-1 text-sm text-quiet">Counts courses where one selected student earned a higher grade than everyone else in this comparison.</p>
-                <div className="mt-2 flex flex-wrap gap-3 text-xs text-copy">
+                <div className="mt-2 flex flex-wrap gap-3 text-xs text-[#D4D4D4]">
                   {selectedStudents.map((s) => (
                     <span
                       key={s.rollNo}
-                      className="rounded border border-line bg-surface px-2.5 py-1 font-mono"
+                      className="rounded border border-[#242424] bg-[#141414] px-2.5 py-1 font-mono"
                     >
-                      {s.name.split(' ')[0]}: {winsByRoll[s.rollNo] ?? 0} of {SUBJECT_CODES.length} courses
+                      {s.name.split(' ')[0]}: {winsByRoll[s.rollNo] ?? 0}/7 solo subject wins
                     </span>
                   ))}
                 </div>

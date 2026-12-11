@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { GitCompare, Search, Sparkles, X } from 'lucide-react';
+import { ArrowRight, GitCompare, Search, Sparkles, X } from 'lucide-react';
 import type { EnrichedStudent } from '../types';
 import type { ActiveTab } from './Navbar';
 
@@ -69,43 +69,42 @@ function CommandPaletteContent({
         (s) =>
           s.name.toLowerCase().includes(q) ||
           s.rollNo.includes(q) ||
-          s.enrollmentNo.toLowerCase().includes(q)
+          s.enrollmentNo.toLowerCase().includes(q) ||
+          s.archetype.title.toLowerCase().includes(q)
       )
       .slice(0, 10);
   }, [query, students]);
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/75 px-4 pt-20"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/75 px-4 pt-20 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
-        className=" w-full max-w-xl overflow-hidden rounded-xl border border-line bg-surface"
+        className="animate-enter w-full max-w-xl overflow-hidden rounded-xl border border-[#2E2E2E] bg-[#111111] shadow-[0_24px_80px_rgba(0,0,0,0.85)]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 border-b border-line px-4 py-3">
-          <Search className="h-4 w-4 text-quiet" />
+        <div className="flex items-center gap-3 border-b border-[#262626] px-4 py-3">
+          <Search className="h-4 w-4 text-[#737373]" />
           <input
             ref={inputRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            aria-label="Find a result"
-            placeholder="Name, roll or enrollment number"
-            className="w-full bg-transparent text-sm text-ink placeholder-quiet focus:outline-none"
+            placeholder="Search by name, roll no (25223068), enrollment, or archetype..."
+            className="w-full bg-transparent text-sm text-[#F5F5F5] placeholder-[#666666] focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close search"
-            className="rounded p-1 text-quiet hover:bg-raised hover:text-ink"
+            className="rounded p-1 text-[#737373] hover:bg-[#1E1E1E] hover:text-[#EDEDED]"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         <div className="max-h-[380px] overflow-y-auto p-2">
-          <div className="px-2 py-1.5 font-mono text-micro uppercase tracking-[0.12em] text-quiet">
-            {query.trim() ? `Matches (${matches.length})` : 'Recent exam results'}
+          <div className="px-2 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#666666]">
+            {query.trim() ? `Matches (${matches.length})` : 'Top Scholars & Quick Jump'}
           </div>
 
           {matches.map((s) => (
@@ -116,15 +115,15 @@ function CommandPaletteContent({
                 onSelectStudent(s);
                 onClose();
               }}
-              className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left transition-colors hover:bg-raised"
+              className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left transition-colors hover:bg-[#1A1A1A]"
             >
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs text-quiet">{s.rollNo}</span>
-                  <span className="truncate text-sm font-medium text-ink">{s.name}</span>
+                  <span className="font-mono text-xs text-[#888888]">{s.rollNo}</span>
+                  <span className="truncate text-sm font-medium text-[#F5F5F5]">{s.name}</span>
                 </div>
-                <div className="mt-0.5 font-mono text-micro text-quiet">
-                  {s.result} · {s.oCount} O grades
+                <div className="mt-0.5 font-mono text-[11px] text-[#666666]">
+                  {s.archetype.title} · {s.oCount} O-grades
                 </div>
               </div>
               <div className="ml-3 flex items-center gap-3 shrink-0">
@@ -135,19 +134,19 @@ function CommandPaletteContent({
                 >
                   {s.spi !== null ? `SPI ${s.spi.toFixed(2)}` : 'FAIL'}
                 </span>
-                <span className="result-action text-caption">View <span className="hidden sm:inline">result</span> ↗</span>
+                <ArrowRight className="h-3.5 w-3.5 text-[#525252]" />
               </div>
             </button>
           ))}
 
           {matches.length === 0 && (
-            <div className="px-3 py-6 text-center text-xs text-quiet">
-              No matching result. Check the name or roll number.
+            <div className="px-3 py-6 text-center text-xs text-[#666666]">
+              No matching student found. Note: Roll 25223079 had no Sem III result published.
             </div>
           )}
 
-          <div className="mt-2 border-t border-line pt-2">
-            <div className="px-2 py-1 font-mono text-micro uppercase tracking-[0.12em] text-quiet">
+          <div className="mt-2 border-t border-[#222222] pt-2">
+            <div className="px-2 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#666666]">
               Quick Actions
             </div>
             <button
@@ -156,13 +155,13 @@ function CommandPaletteContent({
                 onRandomBattle();
                 onClose();
               }}
-              className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs text-copy hover:bg-raised"
+              className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs text-[#D4D4D4] hover:bg-[#1A1A1A]"
             >
               <span className="flex items-center gap-2">
                 <GitCompare className="h-3.5 w-3.5 text-indigo-400" />
-                Compare two random results
+                Launch Random 1v1 Head-to-Head Battle
               </span>
-              <span className="font-mono text-micro text-quiet">COMPARE</span>
+              <span className="font-mono text-[10px] text-[#666666]">COMPARE</span>
             </button>
             <button
               type="button"
@@ -170,13 +169,13 @@ function CommandPaletteContent({
                 onNavigate('lab');
                 onClose();
               }}
-              className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs text-copy hover:bg-raised"
+              className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs text-[#D4D4D4] hover:bg-[#1A1A1A]"
             >
               <span className="flex items-center gap-2">
                 <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
-                Open grade simulator
+                Open What-If SPI & Target CPI Simulator
               </span>
-              <span className="font-mono text-micro text-quiet">LAB</span>
+              <span className="font-mono text-[10px] text-[#666666]">LAB</span>
             </button>
           </div>
         </div>

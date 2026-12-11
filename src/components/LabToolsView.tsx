@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Calculator, RotateCcw } from 'lucide-react';
+import { Calculator, RotateCcw, Sparkles } from 'lucide-react';
 import type { BatchAnalytics, EnrichedStudent, GradeLetter } from '../types';
 import {
   GRADE_BADGE_CLASSES,
@@ -22,7 +22,7 @@ export function LabToolsView({
   onSelectStudent,
 }: LabToolsViewProps) {
   const [selectedRoll, setSelectedRoll] = useState<string>(
-    initialStudentRoll ?? batch.students[0].rollNo
+    initialStudentRoll || '25223100'
   );
   const [simOverrides, setSimOverrides] = useState<Record<string, GradeLetter>>({});
 
@@ -70,10 +70,9 @@ export function LabToolsView({
 
   // Next-Sem CPI Predictor
   const [targetCpi, setTargetCpi] = useState<number>(8.5);
-  const currentCpi = baseStudent.cpi;
+  const currentCpi = baseStudent.cpi ?? 7.5;
   // 3 semesters (~72 credits) + Sem 4 (~24 credits) = 96 credits
   const neededSem4Spi = useMemo(() => {
-    if (currentCpi === null) return null;
     const req = (targetCpi * 96 - currentCpi * 72) / 24;
     return Number(req.toFixed(2));
   }, [targetCpi, currentCpi]);
@@ -83,33 +82,32 @@ export function LabToolsView({
   return (
     <div className="mx-auto max-w-7xl space-y-10 px-4 py-10 sm:px-6">
       <div>
-        <span className="font-mono text-micro uppercase tracking-[0.12em] text-quiet">
-          WHAT-IF GRADES AND BATCH PATTERNS
+        <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#737373]">
+          INTERACTIVE LAB · SIMULATORS & DEEP ANALYTICS
         </span>
-        <h1 className="mt-1 text-3xl font-black tracking-tight text-ink">
-          Result lab
+        <h1 className="mt-1 text-3xl font-black tracking-tight text-[#F5F5F5]">
+          Result Lab & Playground
         </h1>
       </div>
 
       {/* SECTION 1: WHAT-IF SPI & TARGET CPI SIMULATOR */}
-      <section className="grid grid-cols-1 gap-px border border-line bg-line lg:grid-cols-[1.3fr_0.7fr]">
-        <div className="min-w-0 bg-surface p-4 sm:p-6">
+      <section className="grid grid-cols-1 gap-px border border-[#262626] bg-[#262626] lg:grid-cols-[1.3fr_0.7fr]">
+        <div className="bg-[#0E0E0E] p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <span className="font-mono text-micro uppercase tracking-[0.12em] text-indigo-300">
+              <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-indigo-300">
                 WHAT-IF SIMULATOR
               </span>
-              <h2 className="mt-1 text-xl font-bold text-ink">
-                Simulate a grade change
+              <h2 className="mt-1 text-xl font-bold text-[#F5F5F5]">
+                Objection / Re-Eval & Backlog Simulator
               </h2>
             </div>
 
-            <div className="flex min-w-0 max-w-full items-center gap-2">
+            <div className="flex items-center gap-2">
               <select
-                aria-label="Select a result to simulate"
                 value={baseStudent.rollNo}
                 onChange={(e) => handleChangeStudent(e.target.value)}
-                className="min-h-tap min-w-0 border border-line bg-canvas px-3 py-1.5 font-mono text-xs text-ink"
+                className="rounded-lg border border-[#262626] bg-[#0A0A0A] px-3 py-1.5 font-mono text-xs text-[#EDEDED] focus:outline-none"
               >
                 {batch.students.map((s) => (
                   <option key={s.rollNo} value={s.rollNo}>
@@ -120,15 +118,15 @@ export function LabToolsView({
               <button
                 type="button"
                 onClick={() => setSimOverrides({})}
-                className="grid size-tap shrink-0 place-items-center border border-line bg-surface text-quiet hover:text-ink"
-                aria-label="Reset to actual grades"
+                className="rounded-lg border border-[#262626] bg-[#141414] p-1.5 text-[#A3A3A3] hover:text-white"
+                title="Reset to actual grades"
               >
                 <RotateCcw className="h-4 w-4" />
               </button>
             </div>
           </div>
 
-          <div className="mt-5 divide-y divide-line border border-line bg-canvas">
+          <div className="mt-5 divide-y divide-[#1D1D1D] border border-[#222222] bg-[#0A0A0A]">
             {baseStudent.subjects.map((sub) => {
               const currentGrade = simGrades[sub.code] ?? sub.grade;
               const changed = currentGrade !== sub.grade;
@@ -138,26 +136,25 @@ export function LabToolsView({
                   className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5"
                 >
                   <div className="min-w-0">
-                    <div className="text-xs font-medium text-ink">{sub.name}</div>
-                    <div className="font-mono text-micro text-quiet">
+                    <div className="text-xs font-medium text-[#EDEDED]">{sub.name}</div>
+                    <div className="font-mono text-[10px] text-[#666666]">
                       {sub.code} · {sub.standardCredits} credits · Actual:{' '}
-                      <span className="text-quiet">{sub.grade}</span>
+                      <span className="text-[#A3A3A3]">{sub.grade}</span>
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-1" role="group" aria-label={`Simulate ${sub.name} grade`}>
+                  <div className="flex items-center gap-1">
                     {GRADE_ORDER.map((g) => {
                       const active = currentGrade === g;
                       return (
                         <button
                           key={g}
                           type="button"
-                          aria-pressed={active}
                           onClick={() => setSimOverrides((prev) => ({ ...prev, [sub.code]: g }))}
-                          className={`size-8 rounded border font-mono text-xs font-semibold transition-all ${
+                          className={`h-7 w-7 rounded border font-mono text-xs font-semibold transition-all ${
                             active
                               ? `${GRADE_BADGE_CLASSES[g]} ring-1 ring-white/40`
-                              : 'border-line bg-surface text-quiet hover:border-edge hover:text-copy'
+                              : 'border-[#222222] bg-[#121212] text-[#666666] hover:border-[#3A3A3A] hover:text-[#D4D4D4]'
                           }`}
                         >
                           {g}
@@ -165,7 +162,7 @@ export function LabToolsView({
                       );
                     })}
                     {changed && (
-                      <span className="ml-2 font-mono text-micro text-indigo-300">MODIFIED</span>
+                      <span className="ml-2 font-mono text-[10px] text-indigo-300">MODIFIED</span>
                     )}
                   </div>
                 </div>
@@ -175,16 +172,16 @@ export function LabToolsView({
         </div>
 
         {/* Live output panel */}
-        <div className="flex min-w-0 flex-col justify-between bg-surface p-4 sm:p-6">
+        <div className="flex flex-col justify-between bg-[#0E0E0E] p-6">
           <div className="space-y-6">
             <div>
-              <span className="font-mono text-micro uppercase tracking-[0.12em] text-quiet">
+              <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#737373]">
                 SIMULATED OUTPUT
               </span>
               <div className="mt-3 grid grid-cols-2 gap-3">
-                <div className="rounded-lg border border-line bg-canvas p-4">
-                  <div className="font-mono text-micro text-quiet">SIMULATED SPI</div>
-                  <div className="mt-1 font-mono-num text-3xl font-extrabold text-ink">
+                <div className="rounded-lg border border-[#242424] bg-[#0A0A0A] p-4">
+                  <div className="font-mono text-[10px] text-[#737373]">SIMULATED SPI</div>
+                  <div className="mt-1 font-mono-num text-3xl font-extrabold text-[#F5F5F5]">
                     {simResult.simSpi.toFixed(2)}
                   </div>
                   <div
@@ -193,102 +190,111 @@ export function LabToolsView({
                         ? 'text-emerald-400'
                         : simResult.spiDelta < 0
                         ? 'text-rose-400'
-                        : 'text-quiet'
+                        : 'text-[#666666]'
                     }`}
                   >
                     {simResult.spiDelta >= 0 ? '+' : ''}
-                    {simResult.spiDelta.toFixed(2)} {baseStudent.spi === null ? 'vs grade-based estimate' : 'vs published SPI'}
+                    {simResult.spiDelta.toFixed(2)} vs actual
                   </div>
                 </div>
 
-                <div className="rounded-lg border border-line bg-canvas p-4">
-                  <div className="font-mono text-micro text-quiet">SIMULATED RANK</div>
+                <div className="rounded-lg border border-[#242424] bg-[#0A0A0A] p-4">
+                  <div className="font-mono text-[10px] text-[#737373]">NEW BATCH RANK</div>
                   <div className="mt-1 font-mono-num text-3xl font-extrabold text-indigo-300">
                     {simResult.hypotheticalRank ? `#${simResult.hypotheticalRank}` : 'FAIL'}
                   </div>
-                  <div className="mt-1 font-mono text-xs text-quiet">
+                  <div className="mt-1 font-mono text-xs text-[#666666]">
                     {simResult.hasFail
                       ? 'Clear F grades to pass'
                       : baseStudent.spiRank
                       ? `Actual: #${baseStudent.spiRank}`
-                      : 'Among current passing results'}
+                      : 'All clear!'}
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Sem 4 Target CPI Calculator */}
-            <div className="border-t border-line pt-5">
-              <div className="flex items-center gap-2 font-mono text-micro uppercase tracking-[0.12em] text-emerald-400">
+            <div className="border-t border-[#222222] pt-5">
+              <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-emerald-400">
                 <Calculator className="h-3.5 w-3.5" />
                 SEM IV TARGET CPI PREDICTOR
               </div>
-              <p className="mt-1 text-sm text-quiet">
-                Estimate based on 72 credits through Semester III and 24 credits in Semester IV.
+              <p className="mt-1 text-xs text-[#888888]">
+                Assuming ~72 credits across Sem I–III and 24 credits in Sem IV:
               </p>
-              {currentCpi !== null && neededSem4Spi !== null ? (
-                <>
-                  <label className="mt-4 block font-mono text-caption text-copy">
-                    Target CPI <strong className="text-ink">{targetCpi.toFixed(2)}</strong>
-                    <input
-                      type="range"
-                      min={6.0}
-                      max={9.8}
-                      step={0.05}
-                      value={targetCpi}
-                      onChange={(event) => setTargetCpi(Number(event.target.value))}
-                      className="mt-2 w-full accent-accent"
-                    />
-                  </label>
-                  <div className="mt-3 border border-line bg-canvas p-3 text-sm">
-                    <p className="text-quiet">Current CPI {currentCpi.toFixed(2)}</p>
-                    <p className="mt-1 font-semibold text-ink">
-                      {neededSem4Spi > 10
-                        ? `Target needs ${neededSem4Spi.toFixed(2)} SPI, above the 10.00 maximum.`
-                        : neededSem4Spi < 5
-                          ? 'Any passing Semester IV SPI reaches this target under these assumptions.'
-                          : `Semester IV SPI needed: ${neededSem4Spi.toFixed(2)}`}
-                    </p>
+
+              <div className="mt-4">
+                <div className="flex items-center justify-between font-mono text-xs">
+                  <span className="text-[#A3A3A3]">Target Overall CPI</span>
+                  <span className="font-bold text-[#F5F5F5]">{targetCpi.toFixed(2)}</span>
+                </div>
+                <input
+                  type="range"
+                  min={6.0}
+                  max={9.8}
+                  step={0.05}
+                  value={targetCpi}
+                  onChange={(e) => setTargetCpi(Number(e.target.value))}
+                  className="mt-2 w-full accent-indigo-400"
+                />
+              </div>
+
+              <div className="mt-4 rounded-lg border border-[#242424] bg-[#0A0A0A] p-3 font-mono text-xs">
+                <div className="flex items-center justify-between">
+                  <span className="text-[#737373]">Current CPI: {currentCpi.toFixed(2)}</span>
+                  <span
+                    className={
+                      neededSem4Spi > 10
+                        ? 'font-bold text-rose-400'
+                        : neededSem4Spi <= 0
+                        ? 'font-bold text-emerald-400'
+                        : 'font-bold text-indigo-300'
+                    }
+                  >
+                    Need Sem IV SPI: {neededSem4Spi.toFixed(2)}
+                  </span>
+                </div>
+                {neededSem4Spi > 10 && (
+                  <div className="mt-1 text-[11px] text-rose-400/80">
+                    Exceeds 10.00 ceiling — lower target CPI slightly.
                   </div>
-                </>
-              ) : (
-                <p className="mt-3 text-sm text-ink">A published CPI is needed to calculate a target.</p>
-              )}
+                )}
+              </div>
             </div>
           </div>
 
           <button
             type="button"
             onClick={() => onSelectStudent(baseStudent)}
-            className="mt-6 w-full rounded-lg border border-line bg-surface py-2 font-mono text-xs text-copy hover:border-edge hover:text-white"
+            className="mt-6 w-full rounded-lg border border-[#2A2A2A] bg-[#141414] py-2 font-mono text-xs text-[#E5E5E5] hover:border-[#454545] hover:text-white"
           >
-            View {baseStudent.name.split(' ')[0]}’s result ↗
+            Open {baseStudent.name.split(' ')[0]}’s Full Scorecard →
           </button>
         </div>
       </section>
 
       {/* SECTION 2: CORRELATION MATRIX & ROLL BLOCK MYTHBUSTER */}
-      <section className="grid grid-cols-1 gap-px border border-line bg-line lg:grid-cols-2">
+      <section className="grid grid-cols-1 gap-px border border-[#262626] bg-[#262626] lg:grid-cols-2">
         {/* Correlation Heatmap */}
-        <div className="min-w-0 bg-surface p-4 sm:p-6">
-          <span className="font-mono text-micro uppercase tracking-[0.12em] text-quiet">
+        <div className="bg-[#0E0E0E] p-6">
+          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#737373]">
             PEARSON CORRELATION (r)
           </span>
-          <h2 className="mt-1 text-lg font-bold text-ink">
+          <h2 className="mt-1 text-lg font-bold text-[#F5F5F5]">
             Which Subjects Move Together?
           </h2>
-          <p className="mt-0.5 text-xs text-quiet">
-            Values closer to +1 mean grades tend to rise together. Values near 0 mean little linear relationship, and values near −1 mean grades tend to move in opposite directions.
+          <p className="mt-0.5 text-xs text-[#737373]">
+            Higher r (brighter indigo) means students who ace one tend to ace the other.
           </p>
 
-          <p className="mt-2 text-caption text-quiet sm:hidden">Scroll across to see all courses.</p>
-          <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Course correlation matrix">
-            <table className="w-full border-collapse font-mono text-micro">
+          <div className="mt-5 overflow-x-auto">
+            <table className="w-full border-collapse font-mono text-[10px]">
               <thead>
                 <tr>
-                  <th className="p-1.5 text-left text-quiet" />
+                  <th className="p-1.5 text-left text-[#666666]" />
                   {SUBJECT_CODES.map((c) => (
-                    <th key={c} className="p-1.5 text-center text-quiet">
+                    <th key={c} className="p-1.5 text-center text-[#A3A3A3]">
                       {SHORT_SUBJECT_NAMES[c].split(' ')[0]}
                     </th>
                   ))}
@@ -297,7 +303,7 @@ export function LabToolsView({
               <tbody>
                 {SUBJECT_CODES.map((c1) => (
                   <tr key={c1}>
-                    <td className="p-1.5 pr-2 text-left text-quiet">
+                    <td className="p-1.5 pr-2 text-left text-[#A3A3A3]">
                       {SHORT_SUBJECT_NAMES[c1]}
                     </td>
                     {SUBJECT_CODES.map((c2) => {
@@ -310,10 +316,10 @@ export function LabToolsView({
                           title={`${SHORT_SUBJECT_NAMES[c1]} vs ${SHORT_SUBJECT_NAMES[c2]}: r = ${r}`}
                           style={{
                             backgroundColor: isDiag
-                              ? 'var(--color-raised)'
-                              : `color-mix(in srgb, var(--color-${r >= 0 ? 'emerald' : 'amber'}-400) ${alpha * 100}%, var(--color-canvas))`,
+                              ? 'rgba(255,255,255,0.06)'
+                              : `rgba(129, 140, 248, ${alpha})`,
                           }}
-                          className="border border-line p-2 text-center text-ink"
+                          className="border border-[#161616] p-2 text-center text-[#F5F5F5]"
                         >
                           {isDiag ? '1.0' : r.toFixed(2)}
                         </td>
@@ -326,20 +332,54 @@ export function LabToolsView({
           </div>
         </div>
 
-        <div className="min-w-0 bg-surface p-4 sm:p-6">
-          <h2 className="text-lg font-bold text-ink">All course grades</h2>
-          <p className="mt-1 text-sm text-quiet">
-            The percentages are shares of {totalGradeCells} course grades. A student contributes one grade for each course on their result.
-          </p>
-          <div className="mt-5">
-            <div className="grid grid-cols-4 gap-2 sm:grid-cols-7">
+        {/* Roll Block Mythbuster + Grade Totals */}
+        <div className="flex flex-col justify-between bg-[#0E0E0E] p-6">
+          <div>
+            <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#737373]">
+              ROLL BLOCK MYTHBUSTER
+            </span>
+            <h2 className="mt-1 text-lg font-bold text-[#F5F5F5]">
+              Does Roll Position Affect Performance?
+            </h2>
+
+            <div className="mt-4 grid grid-cols-2 gap-3">
+              {batch.rollBlocks.map((b) => (
+                <div
+                  key={b.label}
+                  className="rounded-lg border border-[#242424] bg-[#0A0A0A] p-3.5"
+                >
+                  <div className="flex items-center justify-between font-mono text-[10px] text-[#737373]">
+                    <span>{b.label}</span>
+                    <span>{b.range}</span>
+                  </div>
+                  <div className="mt-1.5 font-mono-num text-2xl font-bold text-[#F5F5F5]">
+                    {b.avgSpi.toFixed(2)}{' '}
+                    <span className="text-xs font-normal text-[#737373]">avg SPI</span>
+                  </div>
+                  <div className="mt-1 font-mono text-[11px] text-[#888888]">
+                    {b.passRate}% pass · {b.oCount} O-grades
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-6 border-t border-[#222222] pt-5">
+            <div className="mb-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em] text-[#737373]">
+              <span className="flex items-center gap-1.5">
+                <Sparkles className="h-3 w-3 text-indigo-400" />
+                ALL {totalGradeCells} SUBJECT GRADES ISSUED
+              </span>
+              <span>109 × 7 COURSES</span>
+            </div>
+            <div className="grid grid-cols-7 gap-2">
               {GRADE_ORDER.map((g) => {
                 const count = batch.gradeTotals[g];
                 const pct = ((count / Math.max(1, totalGradeCells)) * 100).toFixed(1);
                 return (
                   <div
                     key={g}
-                    className="rounded-lg border border-line bg-canvas p-2.5 text-center"
+                    className="rounded-lg border border-[#242424] bg-[#0A0A0A] p-2.5 text-center"
                   >
                     <div
                       className="font-mono text-sm font-bold"
@@ -347,10 +387,10 @@ export function LabToolsView({
                     >
                       {g}
                     </div>
-                    <div className="mt-1 font-mono-num text-sm font-semibold text-ink">
+                    <div className="mt-1 font-mono-num text-sm font-semibold text-[#F5F5F5]">
                       {count}
                     </div>
-                    <div className="font-mono text-micro text-quiet">{pct}%</div>
+                    <div className="font-mono text-[10px] text-[#666666]">{pct}%</div>
                   </div>
                 );
               })}

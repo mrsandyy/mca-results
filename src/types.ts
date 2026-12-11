@@ -14,6 +14,8 @@ export interface StudentRecord {
   rollNo: string;
   enrollmentNo: string;
   name: string;
+  fatherName: string;
+  motherName: string;
   result: 'PASS' | 'FAIL' | string;
   spi: number | null;
   cpi: number | null;
@@ -23,6 +25,8 @@ export interface StudentRecord {
   dueCredit: number;
   subjects: SubjectResult[];
   declarationDate: string | null;
+  objectionDeadline: string | null;
+  sourceFile: string;
 }
 
 export interface ResultsMeta {
@@ -50,9 +54,19 @@ export interface ResultsDataset {
 export interface EnrichedStudent extends StudentRecord {
   spiRank: number | null;
   cpiRank: number | null;
+  percentile: number | null;
   delta: number | null; // spi - cpi
   oCount: number;
   fCount: number;
+  theoryAvg: number;
+  labAvg: number;
+  labVsTheory: number;
+  consistencyStd: number;
+  archetype: {
+    title: string;
+    subtitle: string;
+    accent: 'indigo' | 'emerald' | 'amber' | 'sky' | 'rose' | 'zinc';
+  };
   subjectMap: Record<string, SubjectResult>;
 }
 
@@ -61,8 +75,9 @@ export interface SubjectStat {
   name: string;
   shortName: string;
   credits: number;
+  isLab: boolean;
   avgGp: number;
-  entryCount: number;
+  passRate: number;
   oCount: number;
   fCount: number;
   gradeCounts: Record<GradeLetter, number>;
@@ -78,10 +93,23 @@ export interface SpiBucket {
 
 export interface AwardCard {
   id: string;
+  tag: string;
   title: string;
   metric: string;
+  metricLabel: string;
   description: string;
-  students: EnrichedStudent[];
+  student: EnrichedStudent;
+  accent: 'indigo' | 'emerald' | 'amber' | 'sky' | 'rose';
+}
+
+export interface RollBlockStat {
+  label: string;
+  range: string;
+  count: number;
+  passCount: number;
+  passRate: number;
+  avgSpi: number;
+  oCount: number;
 }
 
 export interface BatchAnalytics {
@@ -91,11 +119,18 @@ export interface BatchAnalytics {
   passRate: number;
   meanSpi: number;
   medianSpi: number;
+  maxSpi: number;
+  minSpi: number;
   meanCpi: number;
+  medianCpi: number;
+  maxCpi: number;
+  totalCreditsEarned: number;
+  totalOGrades: number;
   ninePointerCount: number;
   subjectStats: SubjectStat[];
   spiBuckets: SpiBucket[];
   awards: AwardCard[];
   correlations: Record<string, Record<string, number>>;
+  rollBlocks: RollBlockStat[];
   gradeTotals: Record<GradeLetter, number>;
 }
