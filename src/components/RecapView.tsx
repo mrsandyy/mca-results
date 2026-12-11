@@ -3,21 +3,15 @@ import {
   ArrowUpRight,
   Award,
   Flame,
-  GitCompare,
-  Search,
-  Sparkles,
   TrendingUp,
 } from 'lucide-react';
 import type { BatchAnalytics, EnrichedStudent, ResultsMeta, SubjectStat } from '../types';
 import { GRADE_BAR_COLORS, GRADE_ORDER } from '../utils/analytics';
-import type { ActiveTab } from './Navbar';
 
 interface RecapViewProps {
   meta: ResultsMeta;
   batch: BatchAnalytics;
   onSelectStudent: (student: EnrichedStudent) => void;
-  onNavigate: (tab: ActiveTab) => void;
-  onComparePair: (rolls: string[]) => void;
 }
 
 const ACCENT_TEXT: Record<string, string> = {
@@ -47,24 +41,13 @@ export function RecapView({
   meta,
   batch,
   onSelectStudent,
-  onNavigate,
-  onComparePair,
 }: RecapViewProps) {
-  const [heroQuery, setHeroQuery] = useState('');
   const [selectedBucketIdx, setSelectedBucketIdx] = useState<number>(
     batch.spiBuckets.findIndex((b) => b.label === '7.5–8.0')
   );
   const [hoveredDot, setHoveredDot] = useState<EnrichedStudent | null>(null);
   const [expandedSubject, setExpandedSubject] = useState<SubjectStat | null>(null);
   const [hoveredTileRoll, setHoveredTileRoll] = useState<string | null>(null);
-
-  const heroMatches = useMemo(() => {
-    const q = heroQuery.trim().toLowerCase();
-    if (!q) return [];
-    return batch.students
-      .filter((s) => s.name.toLowerCase().includes(q) || s.rollNo.includes(q))
-      .slice(0, 6);
-  }, [heroQuery, batch.students]);
 
   const studentByRoll = useMemo(() => {
     const map = new Map<string, EnrichedStudent>();
@@ -90,99 +73,12 @@ export function RecapView({
 
   return (
     <div className="space-y-16 pb-20">
-      {/* HERO SECTION */}
-      <section className="relative pt-10 sm:pt-14">
+      <section className="recap-summary" aria-labelledby="recap-summary-heading">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#737373]">
-              RECAP · {meta.examination} · DECLARED {meta.declarationDate}
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#262626] bg-[#111111] px-3 py-1 font-mono text-[11px] text-[#A3A3A3]">
-              <Sparkles className="h-3 w-3 text-indigo-400" />
-              {batch.students.length} / {meta.rollRange.expectedCount} STUDENTS ANALYZED
-            </span>
-          </div>
-
-          <div className="mt-6 grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
-            <div>
-              <h1 className="font-sans text-[52px] font-black uppercase leading-[0.9] tracking-[-0.04em] text-[#F5F5F5] sm:text-[76px]">
-                MCA III
-                <br />
-                BATCH RECAP.
-              </h1>
-              <p className="mt-5 max-w-xl text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
-                Every grade, rank, comeback, and subject breakdown across the NIT Raipur MCA III
-                Semester cohort ({meta.rollRange.start}–{meta.rollRange.end}). Look up your card,
-                compare head-to-head, or simulate what-if grades.
-              </p>
-            </div>
-
-            {/* Instant Lookup Box */}
-            <div className="relative rounded-xl border border-[#262626] bg-[#111111]/90 p-4 shadow-[0_16px_50px_rgba(0,0,0,0.6)]">
-              <div className="mb-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em] text-[#737373]">
-                <span>Instant Result Lookup</span>
-                <span>Roll or Name</span>
-              </div>
-              <div className="relative flex items-center">
-                <Search className="pointer-events-none absolute left-3 h-4 w-4 text-[#666666]" />
-                <input
-                  value={heroQuery}
-                  onChange={(e) => setHeroQuery(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' && heroMatches.length > 0) {
-                      onSelectStudent(heroMatches[0]);
-                    }
-                  }}
-                  placeholder="Try 25223068 or HARPREET..."
-                  className="w-full rounded-lg border border-[#2A2A2A] bg-[#0A0A0A] py-2.5 pl-9 pr-3 font-mono text-xs text-[#F5F5F5] placeholder-[#525252] focus:border-[#525252] focus:outline-none"
-                />
-              </div>
-
-              {heroMatches.length > 0 ? (
-                <div className="mt-2 divide-y divide-[#1F1F1F] overflow-hidden rounded-lg border border-[#262626] bg-[#0A0A0A]">
-                  {heroMatches.map((s) => (
-                    <button
-                      key={s.rollNo}
-                      type="button"
-                      onClick={() => onSelectStudent(s)}
-                      className="flex w-full items-center justify-between px-3 py-2 text-left transition-colors hover:bg-[#161616]"
-                    >
-                      <div className="min-w-0">
-                        <span className="font-mono text-[11px] text-[#737373]">{s.rollNo}</span>
-                        <span className="ml-2 truncate text-xs font-medium text-[#EDEDED]">
-                          {s.name}
-                        </span>
-                      </div>
-                      <span className="ml-2 shrink-0 font-mono text-xs text-emerald-400">
-                        {s.spi !== null ? s.spi.toFixed(2) : 'FAIL'}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              ) : (
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('directory')}
-                    className="rounded-md border border-[#262626] bg-[#161616] px-2.5 py-1 text-[11px] text-[#D4D4D4] transition-colors hover:border-[#404040] hover:text-white"
-                  >
-                    Browse All 109 →
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onComparePair(['25223068', '25223041'])}
-                    className="inline-flex items-center gap-1 rounded-md border border-[#262626] bg-[#161616] px-2.5 py-1 text-[11px] text-[#D4D4D4] transition-colors hover:border-[#404040] hover:text-white"
-                  >
-                    <GitCompare className="h-3 w-3 text-indigo-400" />
-                    #1 SPI vs #1 CPI
-                  </button>
-                </div>
-              )}
-            </div>
-          </div>
-
-          <div className="mt-8 h-px w-full bg-[#262626]" />
-
+          <h2 id="recap-summary-heading" className="text-2xl font-bold tracking-tight">Cohort summary</h2>
+          <p className="mt-2 text-sm text-[#A3A3A3]">
+            {batch.students.length} of {meta.rollRange.expectedCount} scorecards are included in these statistics.
+          </p>
           {/* KPI BENTO GRID */}
           <div className="mt-8 grid grid-cols-2 gap-px border border-[#262626] bg-[#262626] sm:grid-cols-3 lg:grid-cols-6">
             {[
@@ -199,12 +95,12 @@ export function RecapView({
               {
                 label: 'PEAK SPI',
                 value: batch.maxSpi.toFixed(2),
-                sub: 'PRASHANT · 25223068',
+                sub: 'Highest published semester SPI',
               },
               {
                 label: 'PEAK CPI',
                 value: batch.maxCpi.toFixed(2),
-                sub: 'HARPREET · 25223041',
+                sub: 'Highest published cumulative CPI',
               },
               {
                 label: '9-POINTERS',
@@ -224,7 +120,7 @@ export function RecapView({
                 <div className="mt-2 font-mono-num text-2xl font-bold tracking-tight text-[#F5F5F5] sm:text-3xl">
                   {kpi.value}
                 </div>
-                <div className="mt-1 truncate font-mono text-[11px] text-[#666666]">{kpi.sub}</div>
+                <div className="mt-1 font-mono text-[11px] text-[#A3A3A3]">{kpi.sub}</div>
               </div>
             ))}
           </div>
@@ -398,11 +294,11 @@ export function RecapView({
             <div className="flex items-start justify-between gap-2">
               <div>
                 <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#737373]">
-                  MOMENTUM SCATTER
+                  SCORE COMPARISON
                 </span>
                 <h3 className="mt-1 text-lg font-bold text-[#F5F5F5]">Sem III SPI vs Overall CPI</h3>
                 <p className="mt-0.5 text-xs text-[#737373]">
-                  Dots above the diagonal improved over their prior CPI trend.
+                  Points above the diagonal have a higher semester SPI than cumulative CPI.
                 </p>
               </div>
               <div className="flex items-center gap-3 font-mono text-[10px] text-[#888888]">
@@ -427,17 +323,17 @@ export function RecapView({
                     <g key={v}>
                       <line x1={x} y1={20} x2={x} y2={230} stroke="#1F1F1F" strokeWidth="1" />
                       <line x1={40} y1={y} x2={395} y2={y} stroke="#1F1F1F" strokeWidth="1" />
-                      <text x={x} y={246} textAnchor="middle" fill="#666666" fontSize="10" fontFamily="JetBrains Mono">
+                      <text x={x} y={246} textAnchor="middle" fill="#666666" fontSize="10" fontFamily="var(--font-mono)">
                         {v}
                       </text>
-                      <text x={30} y={y + 3} textAnchor="end" fill="#666666" fontSize="10" fontFamily="JetBrains Mono">
+                      <text x={30} y={y + 3} textAnchor="end" fill="#666666" fontSize="10" fontFamily="var(--font-mono)">
                         {v}
                       </text>
                     </g>
                   );
                 })}
                 {/* Axis labels */}
-                <text x={220} y={258} textAnchor="middle" fill="#737373" fontSize="9" fontFamily="JetBrains Mono">
+                <text x={220} y={258} textAnchor="middle" fill="#737373" fontSize="9" fontFamily="var(--font-mono)">
                   OVERALL CPI →
                 </text>
                 <text
@@ -446,7 +342,7 @@ export function RecapView({
                   textAnchor="middle"
                   fill="#737373"
                   fontSize="9"
-                  fontFamily="JetBrains Mono"
+                  fontFamily="var(--font-mono)"
                   transform="rotate(-90 12 125)"
                 >
                   SEM III SPI →
@@ -505,7 +401,7 @@ export function RecapView({
                   </>
                 ) : (
                   <span className="text-[#666666]">
-                    Hover any point to inspect student momentum · Click to open card
+                    Hover a point to see both scores or click to open the scorecard.
                   </span>
                 )}
               </div>

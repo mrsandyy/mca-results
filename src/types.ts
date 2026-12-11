@@ -1,27 +1,40 @@
 export type GradeLetter = 'O' | 'A' | 'B' | 'C' | 'D' | 'E' | 'F';
 
-export interface SubjectResult {
+export interface ScorecardCourse {
   srNo: number;
   code: string;
   name: string;
+  grade: string;
+  credits: number;
+}
+
+export interface SubjectResult extends ScorecardCourse {
   grade: GradeLetter;
   gradePoint: number;
-  credits: number;
   standardCredits: number;
 }
 
-export interface StudentRecord {
+export interface ScorecardRecord {
   rollNo: string;
-  enrollmentNo: string;
+  enrollmentNo?: string;
   name: string;
-  fatherName: string;
-  motherName: string;
-  result: 'PASS' | 'FAIL' | string;
+  result: string;
   spi: number | null;
   cpi: number | null;
-  estimatedSpi: number;
   offerCredit: number;
   earnCredit: number;
+  subjects: ScorecardCourse[];
+}
+
+export interface ScorecardDataset {
+  students: ScorecardRecord[];
+}
+
+export interface StudentRecord extends ScorecardRecord {
+  enrollmentNo: string;
+  fatherName: string;
+  motherName: string;
+  estimatedSpi: number;
   dueCredit: number;
   subjects: SubjectResult[];
   declarationDate: string | null;
@@ -46,7 +59,7 @@ export interface ResultsMeta {
   declarationDate: string | null;
 }
 
-export interface ResultsDataset {
+export interface ResultsDataset extends ScorecardDataset {
   meta: ResultsMeta;
   students: StudentRecord[];
 }

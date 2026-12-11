@@ -72,12 +72,9 @@ export function LabToolsView({
 
   // Next-Sem CPI Predictor
   const [targetCpi, setTargetCpi] = useState<number>(8.5);
-  const currentCpi = baseStudent.cpi ?? 7.5;
+  const currentCpi = baseStudent.cpi;
   // 3 semesters (~72 credits) + Sem 4 (~24 credits) = 96 credits
-  const neededSem4Spi = useMemo(() => {
-    const req = (targetCpi * 96 - currentCpi * 72) / 24;
-    return Number(req.toFixed(2));
-  }, [targetCpi, currentCpi]);
+  const neededSem4Spi = currentCpi === null ? null : Number(((targetCpi * 96 - currentCpi * 72) / 24).toFixed(2));
 
   const totalGradeCells = Object.values(batch.gradeTotals).reduce((a, b) => a + b, 0);
 
@@ -87,13 +84,13 @@ export function LabToolsView({
         <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#737373]">
           INTERACTIVE LAB · SIMULATORS & DEEP ANALYTICS
         </span>
-        <h1 className="mt-1 text-3xl font-black tracking-tight text-[#F5F5F5]">
-          Result Lab & Playground
-        </h1>
+        <h2 className="mt-1 text-3xl font-black tracking-tight text-[#F5F5F5]">
+          Grade simulator
+        </h2>
       </div>
 
       {/* SECTION 1: WHAT-IF SPI & TARGET CPI SIMULATOR */}
-      <section className="grid grid-cols-1 gap-px border border-[#262626] bg-[#262626] lg:grid-cols-[1.3fr_0.7fr]">
+      <section className="grid grid-cols-1 gap-px border border-[#262626] bg-[#262626] lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)]">
         <div className="bg-[#0E0E0E] p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -105,11 +102,12 @@ export function LabToolsView({
               </h2>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex min-w-0 max-w-full items-center gap-2">
               <select
                 value={baseStudent.rollNo}
+                aria-label="Student to simulate"
                 onChange={(e) => handleChangeStudent(e.target.value)}
-                className="rounded-lg border border-[#262626] bg-[#0A0A0A] px-3 py-1.5 font-mono text-xs text-[#EDEDED] focus:outline-none"
+                className="min-w-0 rounded-lg border border-[#262626] bg-[#0A0A0A] px-3 py-1.5 font-mono text-xs text-[#EDEDED]"
               >
                 {batch.students.map((s) => (
                   <option key={s.rollNo} value={s.rollNo}>
@@ -120,6 +118,7 @@ export function LabToolsView({
               <button
                 type="button"
                 onClick={() => setSimOverrides({})}
+                aria-label="Reset to actual grades"
                 className="rounded-lg border border-[#262626] bg-[#141414] p-1.5 text-[#A3A3A3] hover:text-white"
                 title="Reset to actual grades"
               >
@@ -145,13 +144,14 @@ export function LabToolsView({
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-1">
+                  <div className="flex flex-wrap items-center gap-1" role="group" aria-label={'Simulated grade for ' + sub.name}>
                     {GRADE_ORDER.map((g) => {
                       const active = currentGrade === g;
                       return (
                         <button
                           key={g}
                           type="button"
+                          aria-pressed={active}
                           onClick={() => setSimOverrides((prev) => ({ ...prev, [sub.code]: g }))}
                           className={`h-7 w-7 rounded border font-mono text-xs font-semibold transition-all ${
                             active
@@ -196,7 +196,7 @@ export function LabToolsView({
                     }`}
                   >
                     {simResult.spiDelta >= 0 ? '+' : ''}
-                    {simResult.spiDelta.toFixed(2)} vs actual
+                    {simResult.spiDelta.toFixed(2)} vs {baseStudent.spi === null ? 'estimated SPI' : 'actual'}
                   </div>
                 </div>
 
@@ -228,39 +228,37 @@ export function LabToolsView({
 
               <div className="mt-4">
                 <div className="flex items-center justify-between font-mono text-xs">
-                  <span className="text-[#A3A3A3]">Target Overall CPI</span>
+                  <label htmlFor="target-cpi" className="text-[#A3A3A3]">Target Overall CPI</label>
                   <span className="font-bold text-[#F5F5F5]">{targetCpi.toFixed(2)}</span>
                 </div>
                 <input
+                  id="target-cpi"
                   type="range"
                   min={6.0}
                   max={9.8}
                   step={0.05}
                   value={targetCpi}
+                  disabled={currentCpi === null}
                   onChange={(e) => setTargetCpi(Number(e.target.value))}
                   className="mt-2 w-full accent-indigo-400"
                 />
               </div>
 
               <div className="mt-4 rounded-lg border border-[#242424] bg-[#0A0A0A] p-3 font-mono text-xs">
-                <div className="flex items-center justify-between">
-                  <span className="text-[#737373]">Current CPI: {currentCpi.toFixed(2)}</span>
-                  <span
-                    className={
-                      neededSem4Spi > 10
-                        ? 'font-bold text-rose-400'
-                        : neededSem4Spi <= 0
-                        ? 'font-bold text-emerald-400'
-                        : 'font-bold text-indigo-300'
-                    }
-                  >
-                    Need Sem IV SPI: {neededSem4Spi.toFixed(2)}
-                  </span>
-                </div>
-                {neededSem4Spi > 10 && (
-                  <div className="mt-1 text-[11px] text-rose-400/80">
-                    Exceeds 10.00 ceiling — lower target CPI slightly.
-                  </div>
+                {currentCpi === null || neededSem4Spi === null ? (
+                  <p className="text-[#A3A3A3]">This projection requires a published CPI.</p>
+                ) : (
+                  <>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-[#A3A3A3]">Current CPI: {currentCpi.toFixed(2)}</span>
+                      <span className={neededSem4Spi > 10 ? 'font-bold text-rose-400' : 'font-bold text-indigo-300'}>
+                        Need Sem IV SPI: {Math.max(0, neededSem4Spi).toFixed(2)}
+                      </span>
+                    </div>
+                    {neededSem4Spi > 10 && (
+                      <p className="mt-1 text-[11px] text-rose-400">This target requires an SPI above 10.00.</p>
+                    )}
+                  </>
                 )}
               </div>
             </div>
@@ -290,7 +288,7 @@ export function LabToolsView({
             Higher r (brighter indigo) means students who ace one tend to ace the other.
           </p>
 
-          <div className="mt-5 overflow-x-auto">
+          <div className="mt-5 overflow-x-auto" tabIndex={0} aria-label="Scrollable course correlation table">
             <table className="w-full border-collapse font-mono text-[10px]">
               <thead>
                 <tr>

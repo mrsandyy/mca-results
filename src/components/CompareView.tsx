@@ -91,9 +91,9 @@ export function CompareView({
           <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#737373]">
             HEAD-TO-HEAD · UP TO 4 STUDENTS
           </span>
-          <h1 className="mt-1 text-3xl font-black tracking-tight text-[#F5F5F5]">
+          <h2 className="mt-1 text-3xl font-black tracking-tight text-[#F5F5F5]">
             Compare Scorecards
-          </h1>
+          </h2>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -124,13 +124,14 @@ export function CompareView({
 
       {/* Picker & Active Chips */}
       <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[#262626] bg-[#0E0E0E] p-4">
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 items-center gap-2">
           <UserPlus className="h-4 w-4 text-[#737373]" />
           <select
             value={pickerValue}
+            aria-label="Add student to compare"
             disabled={compareRolls.length >= 4}
             onChange={(e) => addStudent(e.target.value)}
-            className="rounded-lg border border-[#262626] bg-[#0A0A0A] px-3 py-2 font-mono text-xs text-[#EDEDED] focus:outline-none disabled:opacity-50"
+            className="min-w-0 max-w-full rounded-lg border border-[#262626] bg-[#0A0A0A] px-3 py-2 font-mono text-xs text-[#EDEDED] disabled:opacity-50"
           >
             <option value="">
               {compareRolls.length >= 4 ? 'Max 4 students selected' : '+ Add student to compare...'}
@@ -166,6 +167,7 @@ export function CompareView({
               <button
                 type="button"
                 onClick={() => removeStudent(s.rollNo)}
+                aria-label={`Remove ${s.name} from comparison`}
                 className="text-[#737373] hover:text-rose-400"
               >
                 <X className="h-3.5 w-3.5" />
@@ -227,7 +229,7 @@ export function CompareView({
                       dominantBaseline="middle"
                       fill="#A3A3A3"
                       fontSize="10"
-                      fontFamily="JetBrains Mono"
+                      fontFamily="var(--font-mono)"
                     >
                       {SHORT_SUBJECT_NAMES[code]}
                     </text>

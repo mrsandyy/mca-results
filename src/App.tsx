@@ -1,236 +1,253 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { GitCompare, X } from 'lucide-react';
-import rawData from './data/results_data.json';
-import { DEVELOPER_INSTAGRAM, DEVELOPER_NAME, DEVELOPER_SITE } from './credits';
-import { CommandPalette } from './components/CommandPalette';
+import { useEffect, useState } from 'react';
+import { ArrowLeft } from 'lucide-react';
 import { CompareView } from './components/CompareView';
 import { DirectoryView } from './components/DirectoryView';
-import { DEFAULT_SIMULATOR_ROLL, LabToolsView } from './components/LabToolsView';
-import { Navbar, type ActiveTab } from './components/Navbar';
+import { LabToolsView } from './components/LabToolsView';
 import { RecapView } from './components/RecapView';
+import { ResultArchive } from './components/ResultArchive';
+import { ResultsHome } from './components/ResultsHome';
+import { ResultsFooter, ResultsHeader } from './components/ResultsShell';
 import { StudentModal } from './components/StudentModal';
-import type { EnrichedStudent, ResultsDataset } from './types';
+import { cohortUrl, cohorts, formatPublished, getProgram, MCA_RECAP_ID, OFFICIAL_RESULTS, resultUrl, type Cohort } from './data/archive';
+import type { BatchAnalytics, ResultsMeta, ScorecardDataset, ScorecardRecord } from './types';
 import { buildAnalytics } from './utils/analytics';
+import './App.css';
 
-const dataset = rawData as ResultsDataset;
+const tabs = [
+  { id: 'directory', label: 'Scorecards' },
+  { id: 'recap', label: 'Cohort recap' },
+  { id: 'compare', label: 'Compare' },
+  { id: 'lab', label: 'Simulator' },
+] as const;
+type Tab = (typeof tabs)[number]['id'];
 
-export function App() {
-  const batch = useMemo(() => buildAnalytics(dataset), []);
+function getTab(value: string | undefined): Tab {
+  return tabs.find((tab) => tab.id === value)?.id ?? 'directory';
+}
 
-  const [activeTab, setActiveTab] = useState<ActiveTab>('recap');
-  const [selectedStudent, setSelectedStudent] = useState<EnrichedStudent | null>(null);
-  const [compareRolls, setCompareRolls] = useState<string[]>(['25223068', '25223041']);
-  const [labRoll, setLabRoll] = useState(DEFAULT_SIMULATOR_ROLL);
-  const [commandOpen, setCommandOpen] = useState(false);
+function readRoute() {
+  const hash = window.location.hash || '#home';
+  const returnTo = window.history.state?.resultsReturnTo;
+  return { hash, returnTo: typeof returnTo === 'string' ? returnTo : null };
+}
 
-  // Sync URL hash on mount & hashchange for shareable links
+function parsePage(hash: string) {
+  const [path, search] = hash.slice(1).split('?');
+  const [section, id, tabId] = path.split('/');
+  const params = new URLSearchParams(search);
+  if (section === 'cohort') return { id, tab: getTab(tabId), params };
+  if (tabs.some((tab) => tab.id === section)) {
+    if (section === 'compare' && id) params.set('rolls', id);
+    return { id: MCA_RECAP_ID, tab: getTab(section), params };
+  }
+  return { id: null, tab: 'directory' as const, params };
+}
+
+function parseScorecard(hash: string) {
+  const [section, id, roll] = hash.slice(1).split('/');
+  if (section !== 'result' && section !== 'student') return null;
+  try {
+    return section === 'student' ? { id: MCA_RECAP_ID, roll: decodeURIComponent(id ?? '') }
+      : { id, roll: decodeURIComponent(roll ?? '') };
+  } catch {
+    return { id, roll: '' };
+  }
+}
+
+function comparisonUrl(cohort: Cohort, rolls: string[]) {
+  const hash = cohortUrl(cohort, 'compare');
+  return rolls.length ? hash + '?rolls=' + rolls.map(encodeURIComponent).join(',') : hash;
+}
+
+function linkedComparison(location: ReturnType<typeof readRoute>) {
+  const rolls = parsePage(location.returnTo ?? location.hash).params.get('rolls');
+  return rolls === null ? null : [...new Set(rolls.split(',').filter(Boolean))].slice(0, 4);
+}
+
+interface CohortContent {
+  dataset: ScorecardDataset;
+  recap: { meta: ResultsMeta; analytics: BatchAnalytics } | null;
+}
+
+async function loadContent(cohort: Cohort): Promise<CohortContent> {
+  if (cohort.tools === 'mca') {
+    const { default: dataset } = await cohort.load();
+    return { dataset, recap: { meta: dataset.meta, analytics: buildAnalytics(dataset) } };
+  }
+  const { default: dataset } = await cohort.load();
+  return { dataset, recap: null };
+}
+
+type LoadedCohort = { id: string; content: CohortContent | null };
+
+function useDataset(id: string | undefined) {
+  const [loaded, setLoaded] = useState<LoadedCohort | null>(null);
   useEffect(() => {
-    const applyHash = () => {
-      const hash = window.location.hash.replace(/^#/, '');
-      if (!hash) return;
-      if (hash === 'recap' || hash === 'directory' || hash === 'compare' || hash === 'lab') {
-        setActiveTab(hash);
-      } else if (hash.startsWith('student/')) {
-        const roll = hash.slice('student/'.length);
-        const found = batch.students.find((s) => s.rollNo === roll);
-        if (found) setSelectedStudent(found);
-      } else if (hash.startsWith('compare/')) {
-        const rolls = hash
-          .slice('compare/'.length)
-          .split(',')
-          .filter((r) => batch.students.some((s) => s.rollNo === r))
-          .slice(0, 4);
-        if (rolls.length > 0) {
-          setCompareRolls(rolls);
-          setActiveTab('compare');
-        }
-      }
-    };
-    applyHash();
-    window.addEventListener('hashchange', applyHash);
-    return () => window.removeEventListener('hashchange', applyHash);
-  }, [batch.students]);
+    const cohort = cohorts.find((entry) => entry.id === id);
+    if (!cohort) return;
+    let active = true;
+    loadContent(cohort).then(
+      (content) => { if (active) setLoaded({ id: cohort.id, content }); },
+      () => { if (active) setLoaded({ id: cohort.id, content: null }); },
+    );
+    return () => { active = false; };
+  }, [id]);
+  return loaded?.id === id ? loaded : null;
+}
 
-  // Global Ctrl+K / Cmd+K shortcut
+export default function App() {
+  const [location, setLocation] = useState(readRoute);
+  const [compareRolls, setCompareRolls] = useState(() => linkedComparison(readRoute()) ?? []);
+  const scorecard = parseScorecard(location.hash);
+  const pageHash = scorecard ? location.returnTo ?? '#home' : location.hash;
+  const pagePath = pageHash.split('?')[0];
+  const page = parsePage(pageHash);
+  const activeCohort = cohorts.find((entry) => entry.id === page.id);
+  const scorecardCohort = cohorts.find((entry) => entry.id === scorecard?.id);
+  const dataset = useDataset(activeCohort?.id);
+  const scorecardDataset = useDataset(scorecardCohort?.id === activeCohort?.id ? undefined : scorecardCohort?.id);
+  const activeHasTools = activeCohort?.tools === 'mca';
+  const currentTab = activeHasTools ? page.tab : 'directory';
+  const activeData = dataset?.content;
+  const analytics = activeData?.recap?.analytics ?? null;
+  const modalData = scorecardCohort?.id === activeCohort?.id ? dataset : scorecardDataset;
+  const shownRolls = compareRolls.filter((roll) => analytics?.students.some((student) => student.rollNo === roll));
+
   useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        setCommandOpen((prev) => !prev);
-      }
+    function sync() {
+      const next = readRoute();
+      const linked = linkedComparison(next);
+      if (linked) setCompareRolls(linked);
+      setLocation(next);
+    }
+    function lookup(event: KeyboardEvent) {
+      if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'k') return;
+      if (document.querySelector('dialog[open]')) return;
+      event.preventDefault();
+      const input = document.getElementById('result-query');
+      if (input) input.focus();
+      else window.location.hash = 'lookup';
+    }
+    window.addEventListener('popstate', sync);
+    window.addEventListener('hashchange', sync);
+    window.addEventListener('keydown', lookup);
+    return () => {
+      window.removeEventListener('popstate', sync);
+      window.removeEventListener('hashchange', sync);
+      window.removeEventListener('keydown', lookup);
     };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  const handleSelectTab = useCallback((tab: ActiveTab) => {
-    setActiveTab(tab);
-    window.location.hash = tab;
-    window.scrollTo({ top: 0 });
-  }, []);
+  useEffect(() => {
+    if (pagePath === '#archive') {
+      document.getElementById('archive')?.scrollIntoView({ block: 'start' });
+    } else if (pagePath === '#lookup') {
+      document.getElementById('result-query')?.focus();
+    } else {
+      window.scrollTo({ top: 0 });
+    }
+  }, [pagePath]);
 
-  const handleSelectStudent = useCallback((student: EnrichedStudent) => {
-    setSelectedStudent(student);
-    window.location.hash = `student/${student.rollNo}`;
-  }, []);
+  function openScorecard(cohort: Cohort, roll: string) {
+    window.history.pushState({ resultsReturnTo: pageHash }, '', resultUrl(cohort, roll));
+    setLocation(readRoute());
+  }
 
-  const handleCloseStudent = useCallback(() => {
-    setSelectedStudent(null);
-    window.location.hash = activeTab;
-  }, [activeTab]);
+  function closeScorecard() {
+    if (location.returnTo) {
+      window.history.back();
+    } else {
+      window.history.replaceState(null, '', '#home');
+      setLocation(readRoute());
+    }
+  }
 
-  const handleToggleCompare = useCallback((rollNo: string) => {
-    setCompareRolls((prev) => {
-      if (prev.includes(rollNo)) return prev.filter((r) => r !== rollNo);
-      if (prev.length >= 4) return [...prev.slice(1), rollNo];
-      return [...prev, rollNo];
-    });
-  }, []);
+  function navigateFromScorecard(hash: string) {
+    window.history.replaceState(null, '', hash);
+    setLocation(readRoute());
+  }
 
-  const handleComparePair = useCallback((rolls: string[]) => {
-    setCompareRolls(rolls.slice(0, 4));
-    setActiveTab('compare');
-    window.location.hash = `compare/${rolls.slice(0, 4).join(',')}`;
-    window.scrollTo({ top: 0 });
-  }, []);
+  function showStudent(student: ScorecardRecord) {
+    if (activeCohort) openScorecard(activeCohort, student.rollNo);
+  }
 
-  const handleRandomBattle = useCallback(() => {
-    const pool = batch.students;
-    const i1 = Math.floor(Math.random() * pool.length);
-    let i2 = Math.floor(Math.random() * pool.length);
-    if (i2 === i1) i2 = (i1 + 1) % pool.length;
-    handleComparePair([pool[i1].rollNo, pool[i2].rollNo]);
-  }, [batch.students, handleComparePair]);
-
-  const handleOpenLab = useCallback((rollNo: string) => {
-    setLabRoll(rollNo);
-    setActiveTab('lab');
-    window.location.hash = 'lab';
-    window.scrollTo({ top: 0 });
-  }, []);
+  function updateComparison(rolls: string[]) {
+    if (!activeCohort) return;
+    setCompareRolls(rolls);
+    if (currentTab === 'compare') {
+      window.history.replaceState(null, '', comparisonUrl(activeCohort, rolls));
+      setLocation(readRoute());
+    }
+  }
 
   return (
-    <div className="ambient-backdrop architectural-grid min-h-screen flex flex-col">
-      <Navbar
-        activeTab={activeTab}
-        onSelectTab={handleSelectTab}
-        compareCount={compareRolls.length}
-        onOpenCommand={() => setCommandOpen(true)}
-      />
+    <div className="results-site" id="home">
+      <ResultsHeader onHome={!page.id} />
+      <main className="site-frame">
+        {!page.id ? (
+          <>
+            <ResultsHome onOpenResult={openScorecard} />
+            <ResultArchive />
+          </>
+        ) : !activeCohort ? (
+          <section className="cohort-heading">
+            <a className="cohort-back" href="#archive"><ArrowLeft aria-hidden="true" /> Result archive</a>
+            <h1>Release unavailable</h1>
+            <p>This cohort could not be found in the archive.</p>
+          </section>
+        ) : (
+          <div key={activeCohort.id}>
+            <section className="cohort-heading" aria-labelledby="cohort-title">
+              <a className="cohort-back" href="#archive"><ArrowLeft aria-hidden="true" /> Result archive</a>
+              <div className="cohort-heading-content">
+                <div>
+                  <p className="site-kicker"><span aria-hidden="true" /> {activeCohort.department ?? getProgram(activeCohort.program).name}</p>
+                  <h1 id="cohort-title">{getProgram(activeCohort.program).label} <strong>Semester {activeCohort.semester}</strong></h1>
+                  <p>{activeCohort.batch} admission batch · {activeCohort.exam}</p>
+                </div>
+                <dl className="cohort-meta">
+                  <div><dt>Published</dt><dd><time dateTime={activeCohort.published}>{formatPublished(activeCohort.published)}</time></dd></div>
+                  <div><dt>Scorecards</dt><dd>{activeData?.dataset.students.length ?? activeCohort.records}</dd></div>
+                </dl>
+              </div>
+              {activeHasTools && (
+                <nav className="cohort-tabs" aria-label="Cohort tools">
+                  {tabs.map(({ id, label }) => (
+                    <a key={id} href={id === 'compare' ? comparisonUrl(activeCohort, shownRolls) : cohortUrl(activeCohort, id)}
+                      aria-current={currentTab === id ? 'page' : undefined}>
+                      {label}{id === 'compare' && shownRolls.length > 0 && <span>{shownRolls.length}</span>}
+                    </a>
+                  ))}
+                </nav>
+              )}
+            </section>
 
-      <main className="flex-1">
-        {activeTab === 'recap' && (
-          <RecapView
-            meta={dataset.meta}
-            batch={batch}
-            onSelectStudent={handleSelectStudent}
-            onNavigate={handleSelectTab}
-            onComparePair={handleComparePair}
-          />
-        )}
-
-        {activeTab === 'directory' && (
-          <DirectoryView
-            batch={batch}
-            compareRolls={compareRolls}
-            onToggleCompare={handleToggleCompare}
-            onSelectStudent={handleSelectStudent}
-          />
-        )}
-
-        {activeTab === 'compare' && (
-          <CompareView
-            batch={batch}
-            compareRolls={compareRolls}
-            onSetCompareRolls={setCompareRolls}
-            onSelectStudent={handleSelectStudent}
-          />
-        )}
-
-        {activeTab === 'lab' && (
-          <LabToolsView
-            key={labRoll}
-            batch={batch}
-            initialStudentRoll={labRoll}
-            onSelectStudent={handleSelectStudent}
-          />
+            {!activeData ? (
+              <p className="cohort-message" role="status">{dataset ? 'This release could not be loaded. ' : 'Loading scorecards…'}
+                {dataset && <a href={OFFICIAL_RESULTS}>Check the official results.</a>}
+              </p>
+            ) : currentTab === 'directory' || !analytics ? (
+              <DirectoryView students={activeData.dataset.students} analytics={analytics} compareRolls={shownRolls}
+                onSelectStudent={showStudent} onToggleCompare={(roll) => updateComparison(shownRolls.includes(roll)
+                  ? shownRolls.filter((value) => value !== roll) : [...shownRolls.slice(-3), roll])} />
+            ) : (
+              <div className="cohort-legacy">
+                {currentTab === 'recap' && activeData.recap && <RecapView meta={activeData.recap.meta}
+                  batch={analytics} onSelectStudent={showStudent} />}
+                {currentTab === 'compare' && <CompareView batch={analytics} compareRolls={shownRolls}
+                  onSetCompareRolls={updateComparison} onSelectStudent={showStudent} />}
+                {currentTab === 'lab' && <LabToolsView key={page.params.get('roll') ?? 'lab'} batch={analytics}
+                  initialStudentRoll={page.params.get('roll') ?? undefined} onSelectStudent={showStudent} />}
+              </div>
+            )}
+          </div>
         )}
       </main>
-
-      {/* Floating Compare Tray when browsing directory/recap */}
-      {activeTab !== 'compare' && compareRolls.length > 0 && (
-        <div className="fixed bottom-4 right-4 z-30 flex items-center gap-2 rounded-full border border-[#2E2E2E] bg-[#111111]/95 px-3.5 py-2 shadow-[0_12px_40px_rgba(0,0,0,0.75)] backdrop-blur-md">
-          <GitCompare className="h-3.5 w-3.5 text-indigo-400" />
-          <span className="font-mono text-xs text-[#E5E5E5]">
-            {compareRolls.length} queued
-          </span>
-          <button
-            type="button"
-            onClick={() => handleSelectTab('compare')}
-            className="rounded-full bg-indigo-500/20 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-indigo-200 hover:bg-indigo-500/30"
-          >
-            Compare →
-          </button>
-          <button
-            type="button"
-            onClick={() => setCompareRolls([])}
-            className="text-[#666666] hover:text-white"
-            title="Clear compare tray"
-          >
-            <X className="h-3.5 w-3.5" />
-          </button>
-        </div>
-      )}
-
-      {/* Footer */}
-      <footer className="border-t border-[#262626] bg-[#0A0A0A]/90 py-6">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 font-mono text-[11px] uppercase tracking-[0.1em] text-[#666666] sm:px-6">
-          <div>
-            <span>
-              {dataset.meta.institute} · {dataset.meta.program} · {dataset.meta.semester}
-            </span>
-            <p className="mt-1.5 normal-case tracking-normal text-[#888888]">
-              Developed by{' '}
-              <a href={`https://${DEVELOPER_SITE}`} className="underline underline-offset-2 hover:text-[#E5E5E5]">
-                {DEVELOPER_NAME}
-              </a>
-              {' · '}
-              <a
-                href={`https://www.instagram.com/${DEVELOPER_INSTAGRAM}/`}
-                className="underline underline-offset-2 hover:text-[#E5E5E5]"
-              >
-                @{DEVELOPER_INSTAGRAM}
-              </a>
-            </p>
-          </div>
-          <span>
-            109 PARSED ({dataset.meta.rollRange.start}–{dataset.meta.rollRange.end}) · PROVISIONAL
-            MIS DATA
-          </span>
-        </div>
-      </footer>
-
-      <StudentModal
-        student={selectedStudent}
-        batch={batch}
-        compareRolls={compareRolls}
-        onClose={handleCloseStudent}
-        onSelectStudent={handleSelectStudent}
-        onToggleCompare={handleToggleCompare}
-        onCompareWith={handleComparePair}
-        onOpenLab={handleOpenLab}
-      />
-
-      <CommandPalette
-        open={commandOpen}
-        onClose={() => setCommandOpen(false)}
-        students={batch.students}
-        onSelectStudent={handleSelectStudent}
-        onNavigate={handleSelectTab}
-        onRandomBattle={handleRandomBattle}
-      />
+      <ResultsFooter />
+      {scorecard && <StudentModal cohort={scorecardCohort} roll={scorecard.roll} analytics={modalData?.content?.recap?.analytics ?? null}
+        student={modalData?.content?.dataset.students.find((student) => student.rollNo === scorecard.roll)}
+        loading={Boolean(scorecardCohort && !modalData)} failed={Boolean(modalData && !modalData.content)}
+        onClose={closeScorecard} onNavigate={navigateFromScorecard} />}
     </div>
   );
 }
-
-export default App;

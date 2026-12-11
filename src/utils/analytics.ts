@@ -124,8 +124,8 @@ function assignArchetype(s: {
   }
   if ((s.delta ?? 0) >= 0.5) {
     return {
-      title: 'Comeback Surge',
-      subtitle: 'Massive Sem III momentum above overall CPI',
+      title: 'SPI Above CPI',
+      subtitle: 'Semester SPI is above cumulative CPI',
       accent: 'indigo',
     };
   }
@@ -363,11 +363,11 @@ export function buildAnalytics(dataset: ResultsDataset): BatchAnalytics {
     },
     {
       id: 'comeback',
-      tag: 'BIGGEST GLOW-UP',
-      title: 'Comeback Surge',
+      tag: 'LARGEST SPI–CPI GAP',
+      title: 'SPI Above CPI',
       metric: `+${comebackKing.delta!.toFixed(2)}`,
       metricLabel: 'SPI vs CPI',
-      description: `Jumped from ${comebackKing.cpi!.toFixed(2)} CPI to a massive ${comebackKing.spi!.toFixed(2)} SPI this term.`,
+      description: `Semester SPI of ${comebackKing.spi!.toFixed(2)} and cumulative CPI of ${comebackKing.cpi!.toFixed(2)}.`,
       student: comebackKing,
       accent: 'indigo',
     },
@@ -534,13 +534,6 @@ export function downloadWrappedCardPng(student: EnrichedStudent, batch: BatchAna
   ctx.fillStyle = '#0A0A0A';
   ctx.fillRect(0, 0, 1080, 1350);
 
-  // Subtle ambient glow
-  const grad = ctx.createRadialGradient(540, 120, 40, 540, 220, 620);
-  grad.addColorStop(0, 'rgba(120, 119, 198, 0.22)');
-  grad.addColorStop(1, 'rgba(10, 10, 10, 0)');
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 1080, 1350);
-
   // Outer border
   ctx.strokeStyle = '#262626';
   ctx.lineWidth = 2;
@@ -563,7 +556,7 @@ export function downloadWrappedCardPng(student: EnrichedStudent, batch: BatchAna
 
   // Name
   ctx.fillStyle = '#F5F5F5';
-  ctx.font = '800 54px Inter, sans-serif';
+  ctx.font = '800 54px Archivo, Bahnschrift, sans-serif';
   const words = student.name.split(' ');
   let line1 = '';
   let line2 = '';
@@ -574,9 +567,9 @@ export function downloadWrappedCardPng(student: EnrichedStudent, batch: BatchAna
       line2 = (line2 + ' ' + w).trim();
     }
   }
-  ctx.fillText(line1, 96, 260);
+  ctx.fillText(line1, 96, 260, 888);
   if (line2) {
-    ctx.fillText(line2, 96, 322);
+    ctx.fillText(line2, 96, 322, 888);
   }
 
   // Archetype pill
@@ -624,7 +617,7 @@ export function downloadWrappedCardPng(student: EnrichedStudent, batch: BatchAna
     ctx.strokeRect(96, y, 888, 56);
 
     ctx.fillStyle = '#E5E5E5';
-    ctx.font = '600 22px Inter, sans-serif';
+    ctx.font = '600 22px Archivo, Bahnschrift, sans-serif';
     ctx.fillText(SHORT_SUBJECT_NAMES[sub.code] ?? sub.name, 120, y + 36);
 
     const avg = batch.subjectStats.find((s) => s.code === sub.code)?.avgGp ?? 0;
